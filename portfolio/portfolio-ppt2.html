@@ -13,6 +13,76 @@
         />
         <!-- New Reference Theme -->
         <link rel="stylesheet" href="./portfolio-theme-ref.css" />
+        <style>
+          .nbt-slide .content-grid-2 {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+          }
+          .nbt-slide .visual-box {
+            min-width: 0;
+            height: auto;
+            align-self: center;
+          }
+          @media screen and (max-width: 72rem) {
+            .ppt-slide.nbt-slide:not(.type-section) { aspect-ratio: auto; padding: 32px 20px; }
+            .nbt-slide .content-grid-2,
+            .nbt-slide .summary-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+            .nbt-slide .summary-grid > div:first-child { border-right: 0; padding-right: 0; }
+            .nbt-slide .project-title { font-size: 2rem; }
+            .nbt-slide .timeline-list li { gap: 12px; }
+            .nbt-slide .timeline-list li > span { flex-shrink: 0; }
+            .nbt-slide .visual-box { padding: 20px; }
+          }
+          @media screen and (max-width: 48rem) {
+            .ppt-slide.nbt-cover { aspect-ratio: auto; padding: 32px 20px; }
+            .nbt-cover > span,
+            .nbt-cover > div.absolute { display: none; }
+            .nbt-cover .section-title { font-size: 3rem; }
+            .nbt-cover .section-desc { position: static; }
+          }
+          @media screen and (max-width: 32rem) {
+            .nbt-slide .metrics-cards { grid-template-columns: minmax(0, 1fr); }
+          }
+
+          /* Project diagrams */
+          .nbt-visual, .nbt-visual * { min-width: 0; word-break: keep-all; overflow-wrap: break-word; }
+          .nbt-visual { width: 100%; display: flex; flex-direction: column; gap: 14px; font-size: 0.875rem; color: #374151; }
+          .nbt-visual-title { font-size: 1.125rem; font-weight: 700; color: var(--color-brand); margin-bottom: 2px; }
+          .nbt-visual-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+          .nbt-visual-col { border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+          .nbt-visual-col.before { background: #fff; border: 1px dashed var(--color-border); color: #6b7280; }
+          .nbt-visual-col.after { background: #fff; border: 2px solid var(--color-brand); }
+          .nbt-visual-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+          .nbt-visual-col.before .nbt-visual-tag { color: #9ca3af; }
+          .nbt-visual-col.after .nbt-visual-tag { color: var(--color-brand); }
+          .nbt-visual-step { background: #f9fafb; border-radius: 6px; padding: 8px 10px; line-height: 1.35; }
+          .nbt-visual-col.after .nbt-visual-step { background: #eef3fc; color: #1f2937; }
+          .nbt-visual-who { display: inline-block; font-size: 0.7rem; font-weight: 700; margin-right: 4px; }
+          .nbt-visual-down { text-align: center; color: #9ca3af; line-height: 1; font-size: 0.8rem; }
+          .nbt-visual-col.after .nbt-visual-down { color: var(--color-brand); }
+          .nbt-visual-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+          .nbt-visual-chip { background: #fff; border: 1px solid var(--color-border); border-radius: 999px; padding: 4px 10px; font-size: 0.75rem; font-weight: 600; }
+          .nbt-visual-chip.brand { border-color: var(--color-brand); color: var(--color-brand); }
+          .nbt-visual-row { display: grid; gap: 8px; }
+          .nbt-visual-row.four-cols { grid-template-columns: repeat(4, 1fr); }
+          .nbt-visual-row.two-cols { grid-template-columns: repeat(2, 1fr); }
+          .nbt-visual-app { background: #fff; border: 1px solid var(--color-border); border-radius: 8px; padding: 10px 4px; text-align: center; font-weight: 600; font-size: 0.8rem; }
+          .nbt-visual-core { background: var(--color-brand); color: #fff; border-radius: 10px; padding: 14px; text-align: center; font-weight: 700; }
+          .nbt-visual-core small { display: block; font-weight: 500; opacity: .85; margin-top: 2px; }
+          .nbt-visual-box { background: #fff; border: 1px solid var(--color-border); border-radius: 8px; padding: 10px 12px; }
+          .nbt-visual-box.ok { border-color: var(--color-brand); color: var(--color-brand); font-weight: 600; }
+          .nbt-visual-box.warn { border-color: #f59e0b; background: #fffbeb; }
+          .nbt-visual-note { font-size: 0.75rem; color: #6b7280; }
+          .nbt-visual-loop { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; text-align: center; }
+          .nbt-visual-arrow { color: var(--color-brand); font-weight: 700; }
+          .nbt-visual-bar { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: 8px; font-size: 0.75rem; }
+          .nbt-visual-track { height: 14px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+          .nbt-visual-fill { height: 100%; border-radius: 999px; background: #9ca3af; }
+          .nbt-visual-fill.after { background: var(--color-brand); }
+          .nbt-visual-metric { font-size: 1.75rem; font-weight: 800; color: var(--color-brand); line-height: 1.1; }
+          @media screen and (max-width: 32rem) {
+            .nbt-visual-cmp, .nbt-visual-row.four-cols { grid-template-columns: 1fr 1fr; }
+          }
+        </style>
     </head>
     <body>
         <!-- Slide 1: Cover (Blue BG) -->
@@ -38,7 +108,7 @@
         </section>
 
         <!-- Slide 2 (Option A): Summary - Reference Style -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="summary-grid">
                 <!-- Left Column: Bio & Info & Stack -->
                 <div class="flex flex-col gap-8 border-r border-gray-100 pr-8">
@@ -58,10 +128,9 @@
 
                     <!-- Intro Text -->
                     <div class="text-gray-600 leading-relaxed">
-                        <p class="mb-2">"불필요한 복잡함을 걷어내고, 비즈니스의 본질에 집중합니다."</p>
+                        <p class="mb-2 font-bold">총 경력 4년 10개월</p>
                         <p>
-                            최소한의 인프라로 효율을 만드는 방향을 지향하며,<br />레거시 정리와 운영 개선을 통해 서비스
-                            품질을 높여왔습니다.
+                            기존 리워드 시스템을 활용해 광고 수익화 기능을 출시하고, 하나의 시스템으로 여러 앱에 서비스를 제공했습니다. 배치와 운영자 화면을 직접 개발해 반복 업무를 줄였습니다.
                         </p>
                     </div>
 
@@ -176,12 +245,16 @@
                         <h3 class="text-2xl font-bold text-brand mb-4">Work Experience</h3>
                         <ul class="timeline-list">
                             <li>
+                              <a href="#company-nbt" class="font-bold text-gray-800 hover:text-brand hover:underline">NBT (제품길드 G-Party)</a>
+                              <span class="text-gray-500"><time datetime="2026-04-08">2026.04</time> ~ NOW</span>
+                            </li>
+                            <li>
                                 <a
                                     href="#company-pocask"
                                     class="font-bold text-gray-800 hover:text-brand hover:underline"
                                     >Pocask E&M (글로벌 에드테크 사업실)</a
                                 >
-                                <span class="text-gray-500">2024.11 - NOW</span>
+                                <span class="text-gray-500">2024.11 ~ 2026.03</span>
                             </li>
                             <li>
                                 <a
@@ -259,66 +332,424 @@
         <!-- Slide 3 was removed as per user decision (Option A selected) -->
 
         <!-- Slide 4: Key Metrics (White BG, Blue Accents) -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="content-grid-2">
                 <!-- Left: Title Area -->
                 <div class="flex flex-col justify-center">
                     <h2 class="project-title text-brand">Key Metrics</h2>
-                    <p class="project-subtitle text-gray-500 mb-8">주요 프로젝트에서 확인한<br />운영 지표입니다.</p>
-                    <div class="space-y-4 text-brand">
-                        <p>
-                            프로젝트 운영 과정에서
-                            <strong class="text-brand">비용 절감</strong>과
-                            <strong class="text-brand">성능 개선</strong>이 확인된 항목들입니다.
-                        </p>
-                    </div>
+                    <p class="project-subtitle text-gray-500 mb-8">서비스 성능, 운영 비용, 업무 자동화 지표</p>
                 </div>
 
                 <!-- Right: Metrics Grid -->
                 <!-- User Ref didn't show this, but I'll adapt the 'Project List' style to Metrics -->
-                <div class="grid grid-cols-2 gap-4 my-auto">
+                <div class="metrics-cards grid grid-cols-2 gap-4 my-auto">
                     <!-- Metric 1 -->
                     <div class="border border-gray-200 p-8 rounded-lg hover:border-brand transition-colors">
-                        <p class="text-gray-500 text-sm mb-2">API Response Time</p>
+                        <p class="text-gray-500 text-sm mb-2">대용량 조회 API 응답 시간</p>
                         <h3 class="text-5xl font-bold text-brand mb-2">96%</h3>
-                        <p class="font-bold text-black">단축 (3s -> 100ms)</p>
+                        <p class="font-bold text-black">단축</p>
                     </div>
                     <!-- Metric 2 -->
                     <div class="border border-gray-200 p-8 rounded-lg hover:border-brand transition-colors">
-                        <p class="text-gray-500 text-sm mb-2">Infra Cost</p>
+                        <p class="text-gray-500 text-sm mb-2">전사 인프라 운영 비용</p>
                         <h3 class="text-5xl font-bold text-brand mb-2">81%</h3>
-                        <p class="font-bold text-black">절감 (월 4,200만 → 800만)</p>
+                        <p class="font-bold text-black">절감</p>
                     </div>
                     <!-- Metric 3 -->
                     <div class="border border-gray-200 p-8 rounded-lg hover:border-brand transition-colors">
-                        <p class="text-gray-500 text-sm mb-2">System Stability</p>
-                        <h3 class="text-5xl font-bold text-brand mb-2">개선</h3>
-                        <p class="font-bold text-black">Deadlock 이슈 완화</p>
+                        <p class="text-gray-500 text-sm mb-2">데이터 수집 인프라 운영 비용</p>
+                        <h3 class="text-5xl font-bold text-brand mb-2">62%</h3>
+                        <p class="font-bold text-black">절감</p>
                     </div>
                     <!-- Metric 4 -->
                     <div class="border border-gray-200 p-8 rounded-lg hover:border-brand transition-colors">
-                        <p class="text-gray-500 text-sm mb-2">Automation</p>
-                        <h3 class="text-5xl font-bold text-brand mb-2">Auto</h3>
-                        <p class="font-bold text-black">반복 업무 제거</p>
+                        <p class="text-gray-500 text-sm mb-2">주간 업무 보고</p>
+                        <h3 class="text-5xl font-bold text-brand mb-2">100%</h3>
+                        <p class="font-bold text-black">자동화</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Slide 3: Pocask E&M Section Cover -->
-        <section class="ppt-slide type-section" id="company-pocask">
+        <section class="ppt-slide type-section nbt-cover nbt-slide" id="company-nbt">
             <span class="text-sm opacity-70 absolute top-12 left-16 tracking-widest">COMPANY.01</span>
 
             <div class="text-center z-10">
                 <div class="inline-block border border-white/30 px-4 py-1 rounded-full text-lg mb-6 tracking-wide">
-                    2024.11 - NOW
+                    <time datetime="2026-04-08">2026.04</time> ~ NOW
+                </div>
+                <h2 class="section-title text-8xl mb-4">NBT</h2>
+                <p class="section-desc">Reward Apps & AdTech</p>
+            </div>
+
+            <div class="absolute right-16 top-1/2 -translate-y-1/2 text-[15rem] font-thin opacity-20 select-none">
+                01
+            </div>
+
+            <div class="absolute bottom-12 right-16 text-right opacity-80 text-sm">
+                <div class="flex justify-end gap-4 text-base">
+                    <span>럭키빙고</span>
+                    <span>통합 매일로또</span>
+                    <span>통합 오늘의 퀴즈</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="ppt-slide type-content nbt-slide">
+          <div class="content-grid-2">
+            <div class="flex flex-col justify-center h-full">
+              <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
+                <span class="text-brand">NBT</span>
+                <span>/</span>
+                <span>Reward App</span>
+              </div>
+              <h2 class="project-title text-4xl mb-2">럭키빙고</h2>
+              <h3 class="project-subtitle text-xl mb-6">월간 광고 참여형 빙고 운영 자동화</h3>
+              <div class="project-desc text-sm leading-relaxed mb-6">
+                <p class="mb-3">마케팅 예산이 줄어 월간 활성 사용자가 빠지던 시기에, 매달 다시 찾아오게 만드는 광고 참여형 빙고 이벤트입니다. 운영팀이 매달 개발팀에 대상자 추출을 요청하던 반복 업무를 배치로 옮겼습니다.</p>
+                <ul class="list-disc list-inside space-y-1 text-gray-600">
+                  <li>다음 달 빙고판을 자동으로 만들고 오픈 후 미션 오류를 감지</li>
+                  <li>안내 대상자를 발송 시점에 조회해 명단 요청과 발송 도구 설정을 없앰</li>
+                  <li>ShedLock으로 여러 서버의 동시 실행을 막고, 다시 실행해도 빙고판이 중복 생성되지 않도록 설계</li>
+                </ul>
+              </div>
+              <div class="mb-6">
+                <h4 class="text-xs font-bold text-gray-400 mb-3 uppercase tracking-wider">Tech Stack</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Kotlin</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Spring Boot</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">MySQL</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">BigQuery</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">ShedLock</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
+                <p class="text-sm text-gray-600">설계, 백엔드, 배치, 운영자 화면 개선</p>
+              </div>
+            </div>
+            <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">안내 발송과 오픈 점검의 자동화</div>
+                <div class="nbt-visual-cmp">
+                  <div class="nbt-visual-col before">
+                    <span class="nbt-visual-tag">자동화 전 / 매달 수작업</span>
+                    <div class="nbt-visual-step"><span class="nbt-visual-who">운영팀</span>대상자 명단 요청</div>
+                    <div class="nbt-visual-down">▼</div>
+                    <div class="nbt-visual-step"><span class="nbt-visual-who">개발자</span>DB에서 명단 추출</div>
+                    <div class="nbt-visual-down">▼</div>
+                    <div class="nbt-visual-step"><span class="nbt-visual-who">운영팀</span>발송 도구 설정</div>
+                    <div class="nbt-visual-down">▼</div>
+                    <div class="nbt-visual-step"><span class="nbt-visual-who">운영팀</span>오픈 날 일찍 출근해 점검</div>
+                  </div>
+                  <div class="nbt-visual-col after">
+                    <span class="nbt-visual-tag">자동화 후 / 시스템이 처리</span>
+                    <div class="nbt-visual-step">일정에 맞춰 자동 실행</div>
+                    <div class="nbt-visual-down">▼</div>
+                    <div class="nbt-visual-step">발송 시점에 대상자 선별</div>
+                    <div class="nbt-visual-down">▼</div>
+                    <div class="nbt-visual-step">알림톡 3종 자동 발송<br /><span class="nbt-visual-note">사전 신청 보상, 당첨 결과, 응모권 만료</span></div>
+                    <div class="nbt-visual-down">▼</div>
+                    <div class="nbt-visual-step">오픈 후 오류 자동 감지</div>
+                  </div>
+                </div>
+                <div class="nbt-visual-note">매달 올라오던 대상자 추출 요청이 사라졌고, 자동 발송 성공률은 약 99%로 유지</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ppt-slide type-content nbt-slide">
+          <div class="content-grid-2">
+            <div class="flex flex-col justify-center h-full">
+              <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
+                <span class="text-brand">NBT</span>
+                <span>/</span>
+                <span>Multi-app Rewards</span>
+              </div>
+              <h2 class="project-title text-4xl mb-2">통합 매일로또</h2>
+              <h3 class="project-subtitle text-xl mb-6">하나의 추첨 시스템으로 여러 앱에 로또 제공</h3>
+              <div class="project-desc text-sm leading-relaxed mb-6">
+                <p class="mb-3">상금 비용이 꾸준히 나가던 매일로또를 다른 자사 리워드 앱에 열어, 각 앱의 포인트 사용처와 재방문 동기를 만들고 그 사용액으로 상금 재원을 보전했습니다.</p>
+                <ul class="list-disc list-inside space-y-1 text-gray-600">
+                  <li>미션은 공통으로 두고 보상만 앱별로 다는 방식, 푸시 토픽, 딥링크를 각 앱 개발자와 연동 규격으로 합의</li>
+                  <li>여러 앱의 응모권을 한 회차에서 추첨하고 보상과 알림만 앱별로 분리</li>
+                  <li>설계 문서, 서버, 추첨 배치, 운영자 화면 담당</li>
+                </ul>
+              </div>
+              <div class="mb-6">
+                <h4 class="text-xs font-bold text-gray-400 mb-3 uppercase tracking-wider">Tech Stack</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Kotlin</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Spring Boot</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">MySQL</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">BigQuery</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
+                <p class="text-sm text-gray-600">연동 규격 설계, 백엔드, 배치, 운영자 화면</p>
+              </div>
+            </div>
+            <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">여러 앱의 응모권을 한 곳에서 추첨</div>
+                <div class="nbt-visual-row four-cols">
+                  <div class="nbt-visual-app">캐시슬라이드</div>
+                  <div class="nbt-visual-app">칩스</div>
+                  <div class="nbt-visual-app">쿠다닥</div>
+                  <div class="nbt-visual-app">체리샵</div>
+                </div>
+                <div class="nbt-visual-down" style="color:var(--color-brand)">▼ 각 앱에서 응모권 발급</div>
+                <div class="nbt-visual-core">공통 추첨<small>모든 앱의 응모권을 한 번에 추첨</small></div>
+                <div class="nbt-visual-down" style="color:var(--color-brand)">▼ 당첨 결과를 각 앱에 전달</div>
+                <div class="nbt-visual-row two-cols">
+                  <div class="nbt-visual-box">앱별 보상 지급<br /><span class="nbt-visual-note">앱마다 상금과 포인트를 따로 설정</span></div>
+                  <div class="nbt-visual-box">앱별 당첨 안내<br /><span class="nbt-visual-note">각 앱의 알림 채널로 발송</span></div>
+                </div>
+                <div class="nbt-visual-row two-cols">
+                  <div class="nbt-visual-box"><div class="nbt-visual-note">확장 3회차, 회차 참여자 수</div><div class="nbt-visual-metric">약 2배</div></div>
+                  <div class="nbt-visual-box"><div class="nbt-visual-note">칩스 포인트 구매 회차, 상금 충당률</div><div class="nbt-visual-metric">약 135%</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ppt-slide type-content nbt-slide">
+          <div class="content-grid-2">
+            <div class="flex flex-col justify-center h-full">
+              <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
+                <span class="text-brand">NBT</span>
+                <span>/</span>
+                <span>Quiz</span>
+              </div>
+              <h2 class="project-title text-4xl mb-2">통합 오늘의 퀴즈</h2>
+              <h3 class="project-subtitle text-xl mb-6">하나의 퀴즈를 여러 앱 회원에게 제공</h3>
+              <div class="project-desc text-sm leading-relaxed mb-6">
+                <p class="mb-3">일 참여자를 늘려 신규 광고 매출을 만드는 것이 목표였지만, 퀴즈는 캐시슬라이드 회원만 풀 수 있었습니다. 같은 콘텐츠를 칩스 회원에게 열고 앱마다 다른 포인트로 보상하도록 확장했습니다.</p>
+                <ul class="list-disc list-inside space-y-1 text-gray-600">
+                  <li>칩스 개발자와 포인트 지급 규격을 정하고, 매일 퀴즈와 앱별 상금을 자동 생성</li>
+                  <li>정답 처리와 외부 포인트 적립을 분리해 적립이 실패하면 자동으로 다시 보내고, 끝내 실패하면 배정한 상금과 재고를 되돌림</li>
+                </ul>
+              </div>
+              <div class="mb-6">
+                <h4 class="text-xs font-bold text-gray-400 mb-3 uppercase tracking-wider">Tech Stack</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Kotlin</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Spring Boot</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">JPA</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">MySQL</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
+                <p class="text-sm text-gray-600">설계, 백엔드, 배치, 운영자 화면</p>
+              </div>
+            </div>
+            <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">포인트 지급 실패 자동 처리</div>
+                <div class="nbt-visual-box">사용자가 퀴즈 정답 제출</div>
+                <div class="nbt-visual-down" style="color:var(--color-brand)">▼</div>
+                <div class="nbt-visual-box">칩스에 포인트 적립 요청</div>
+                <div class="nbt-visual-row two-cols">
+                  <div class="nbt-visual-box ok">성공<br /><span class="nbt-visual-note">바로 지급 완료</span></div>
+                  <div class="nbt-visual-box warn">
+                    실패<br /><span class="nbt-visual-note">자동으로 다시 요청</span>
+                    <div class="nbt-visual-note mt-2">재시도가 모두 실패하면 상금과 재고를 복구</div>
+                  </div>
+                </div>
+                <div class="nbt-visual-chips">
+                  <span class="nbt-visual-chip brand">매일 퀴즈와 앱별 상금 자동 생성</span>
+                  <span class="nbt-visual-chip brand">외부 장애에도 정답 처리는 계속</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ppt-slide type-content nbt-slide">
+          <div class="content-grid-2">
+            <div class="flex flex-col justify-center h-full">
+              <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
+                <span class="text-brand">NBT</span>
+                <span>/</span>
+                <span>Reward App</span>
+              </div>
+              <h2 class="project-title text-4xl mb-2">럭키룰렛</h2>
+              <h3 class="project-subtitle text-xl mb-6">기존 미션 체계를 활용한 보상형 광고 출시</h3>
+              <div class="project-desc text-sm leading-relaxed mb-6">
+                <p class="mb-3">영상 광고 시청 수와 광고 매출을 늘리고, 다음 기회까지 대기 시간을 둬 반복 방문을 만드는 룰렛 지면을 출시했습니다.</p>
+                <ul class="list-disc list-inside space-y-1 text-gray-600">
+                  <li>기존 미션, 보상 시스템을 재사용해 짧은 기간에 출시</li>
+                  <li>Redisson 분산 락으로 같은 사용자의 룰렛 실행과 이용 기회 초기화를 순서대로 처리</li>
+                  <li>고액 보상의 지급 빈도를 제한해 비용을 관리하고, 이용 기회가 다시 생기면 푸시 발송</li>
+                </ul>
+              </div>
+              <div class="mb-6">
+                <h4 class="text-xs font-bold text-gray-400 mb-3 uppercase tracking-wider">Tech Stack</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Kotlin</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Spring Boot</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Redis</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Redisson</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
+                <p class="text-sm text-gray-600">백엔드 단독 설계 및 구현, 운영자 화면 보상 타입 추가</p>
+              </div>
+            </div>
+            <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">광고 시청부터 재참여까지</div>
+                <div class="nbt-visual-loop">
+                  <div class="nbt-visual-box">영상 광고 시청</div><span class="nbt-visual-arrow">→</span><div class="nbt-visual-box">룰렛 실행</div>
+                </div>
+                <div class="nbt-visual-loop">
+                  <span></span><span></span><span class="nbt-visual-arrow">↓</span>
+                </div>
+                <div class="nbt-visual-loop">
+                  <div class="nbt-visual-box">기회 재충전 푸시</div><span class="nbt-visual-arrow">←</span><div class="nbt-visual-box ok">캐시 보상</div>
+                </div>
+                <div class="nbt-visual-note" style="text-align:center">푸시로 다시 들어와 광고 시청부터 반복</div>
+                <div class="nbt-visual-box">
+                  <div style="font-weight:700;margin-bottom:6px">같은 사람이 동시에 두 번 누르면?</div>
+                  <div class="nbt-visual-chips"><span class="nbt-visual-chip">요청 A</span><span class="nbt-visual-chip">요청 B</span><span class="nbt-visual-arrow">→</span><span class="nbt-visual-chip brand">사용자별 잠금</span><span class="nbt-visual-arrow">→</span><span class="nbt-visual-chip">하나씩 처리</span></div>
+                </div>
+                <div class="nbt-visual-row two-cols">
+                  <div class="nbt-visual-box"><div class="nbt-visual-note">오픈일 진입자 중 광고 시청 완료</div><div class="nbt-visual-metric">약 92%</div></div>
+                  <div class="nbt-visual-box"><div class="nbt-visual-note">오픈일 1인당 평균 참여</div><div class="nbt-visual-metric">약 3회</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ppt-slide type-content nbt-slide">
+          <div class="content-grid-2">
+            <div class="flex flex-col justify-center h-full">
+              <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
+                <span class="text-brand">NBT</span>
+                <span>/</span>
+                <span>Ad Operations</span>
+              </div>
+              <h2 class="project-title text-4xl mb-2">광고 운영 및 검수 자동화</h2>
+              <h3 class="project-subtitle text-xl mb-6">운영자가 확인할 광고를 줄이고 참여 오류 예방</h3>
+              <div class="project-desc text-sm leading-relaxed mb-6">
+                <p class="mb-3">매장이나 상품을 확인하면 포인트를 받는 광고는 공급사 물량을 기간 안에 소진해야 매출이 됩니다. 소진 부족 대응, 공급사 장애 시 광고 끄고 켜기, 사용자 신고 확인처럼 운영팀이 손으로 하던 일을 시스템으로 옮겼습니다.</p>
+                <ul class="list-disc list-inside space-y-1 text-gray-600">
+                  <li>소진이 부족한 광고를 감지해 알리고 노출 우선순위를 자동 조정, 노출 후보 조회 범위를 좁혀 배치 부하 감소</li>
+                  <li>신고 알림 채널과 운영자 검토 화면을 만들어 문제 광고를 바로 비활성화</li>
+                  <li>참여 한도에 걸린 사용자 비중을 분석해 한도 기준을 조정, 특정 공급사 미소진 물량 약 56% 감소</li>
+                  <li>참여에 필요한 매장이나 상품 정보가 없거나 만료되면 광고 자동 중단</li>
+                </ul>
+              </div>
+              <div class="mb-6">
+                <h4 class="text-xs font-bold text-gray-400 mb-3 uppercase tracking-wider">Tech Stack</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Kotlin</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Spring Boot</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Redis</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">MySQL</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
+                <p class="text-sm text-gray-600">설계, 백엔드, 배치, 운영자 화면</p>
+              </div>
+            </div>
+            <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">광고 점검 대상 줄이기</div>
+                <div class="nbt-visual-cmp">
+                  <div class="nbt-visual-col before">
+                    <span class="nbt-visual-tag">개선 전</span>
+                    <div class="nbt-visual-step">방금 등록한 광고까지 알림에 포함</div>
+                    <div class="nbt-visual-step">정보가 만료된 광고를 사람이 찾아서 끔</div>
+                  </div>
+                  <div class="nbt-visual-col after">
+                    <span class="nbt-visual-tag">개선 후</span>
+                    <div class="nbt-visual-step">당일 등록분을 정기 점검 대상에서 제외</div>
+                    <div class="nbt-visual-step">정보 누락, 만료 시 자동 중단</div>
+                  </div>
+                </div>
+                <div class="nbt-visual-row two-cols">
+                  <div class="nbt-visual-box"><div class="nbt-visual-note">운영 알림에 올라오는 점검 대상</div><div class="nbt-visual-metric">약 53% 감소</div></div>
+                  <div class="nbt-visual-box"><div class="nbt-visual-note">노출 후보 조회 대상</div><div class="nbt-visual-metric">약 87% 감소</div></div>
+                </div>
+                <div class="nbt-visual-note">외부 쇼핑 검색 API가 종료된 뒤에도 상품 정보를 직접 수집해 광고 노출 유지</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ppt-slide type-content nbt-slide">
+          <div class="content-grid-2">
+            <div class="flex flex-col justify-center h-full">
+              <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
+                <span class="text-brand">NBT</span>
+                <span>/</span>
+                <span>Performance</span>
+              </div>
+              <h2 class="project-title text-4xl mb-2">광고 운영 시스템 성능 개선</h2>
+              <h3 class="project-subtitle text-xl mb-6">광고 데이터 갱신과 파트너용 실적 조회 속도 개선</h3>
+              <div class="project-desc text-sm leading-relaxed mb-6">
+                <p class="mb-3">광고 노출 정보를 갱신하는 작업과 광고 파트너가 실적을 조회하는 데 걸리는 시간을 줄였습니다.</p>
+                <ul class="list-disc list-inside space-y-1 text-gray-600">
+                  <li>광고별 Redis 조회를 파이프라인으로 묶어 반복 호출 감소</li>
+                  <li>실적 조회에서 종료된 광고 구간을 건너뛰도록 쿼리 개선</li>
+                </ul>
+              </div>
+              <div class="mb-6">
+                <h4 class="text-xs font-bold text-gray-400 mb-3 uppercase tracking-wider">Tech Stack</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Kotlin</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">Redis</span>
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded text-xs font-bold border border-gray-200">MySQL</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
+                <p class="text-sm text-gray-600">병목 분석 및 백엔드 개선</p>
+              </div>
+            </div>
+            <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">처리 시간 비교</div>
+                <div class="nbt-visual-note">개선 전 시간을 100으로 둔 상대 비교</div>
+                <div class="nbt-visual-box">
+                  <div style="font-weight:700;margin-bottom:8px">광고 데이터 갱신 <span class="nbt-visual-note">(테스트 환경)</span></div>
+                  <div class="nbt-visual-bar"><span>개선 전</span><div class="nbt-visual-track"><div class="nbt-visual-fill" style="width:100%"></div></div></div>
+                  <div class="nbt-visual-bar" style="margin-top:6px"><span>개선 후</span><div class="nbt-visual-track"><div class="nbt-visual-fill after" style="width:35%"></div></div></div>
+                  <div class="nbt-visual-note" style="margin-top:6px">반복 호출을 한 번에 묶어 약 65% 단축</div>
+                </div>
+                <div class="nbt-visual-box">
+                  <div style="font-weight:700;margin-bottom:8px">파트너 실적 리포트 <span class="nbt-visual-note">(뒤쪽 페이지 조회)</span></div>
+                  <div class="nbt-visual-bar"><span>개선 전</span><div class="nbt-visual-track"><div class="nbt-visual-fill" style="width:100%"></div></div></div>
+                  <div class="nbt-visual-bar" style="margin-top:6px"><span>개선 후</span><div class="nbt-visual-track"><div class="nbt-visual-fill after" style="width:1%"></div></div></div>
+                  <div class="nbt-visual-note" style="margin-top:6px">불필요한 탐색 구간을 없애 약 99% 단축</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3: Pocask E&M Section Cover -->
+        <section class="ppt-slide type-section" id="company-pocask">
+            <span class="text-sm opacity-70 absolute top-12 left-16 tracking-widest">COMPANY.02</span>
+
+            <div class="text-center z-10">
+                <div class="inline-block border border-white/30 px-4 py-1 rounded-full text-lg mb-6 tracking-wide">
+                    2024.11 ~ 2026.03
                 </div>
                 <h2 class="section-title text-8xl mb-4">Pocask E&M</h2>
                 <p class="section-desc">AdTech Platform & Data Infrastructure</p>
             </div>
 
             <div class="absolute right-16 top-1/2 -translate-y-1/2 text-[15rem] font-thin opacity-20 select-none">
-                01
+                02
             </div>
 
             <div class="absolute bottom-12 right-16 text-right opacity-80 text-sm">
@@ -331,7 +762,7 @@
         </section>
 
         <!-- Slide 4: Point Crush -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="content-grid-2">
                 <div class="flex flex-col justify-center h-full">
                     <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
@@ -374,46 +805,24 @@
                         </div>
                     </div>
 
-                    <div class="mt-auto">
+                    <div>
                         <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
-                        <div class="progress-item">
-                            <span class="progress-label">Backend</span>
-                            <div class="progress-track"><div class="progress-fill" style="width: 80%"></div></div>
-                            <span class="progress-val">80</span>
-                        </div>
+                        <p class="text-sm text-gray-600">Backend 80%</p>
                     </div>
                 </div>
 
-                <div class="h-full flex flex-col gap-4">
-                    <div class="visual-box flex-1 bg-gray-50 flex flex-row gap-2 p-4 w-full h-full items-stretch">
-                        <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group">
-                            <img
-                                src="../images/플레이스1.jpeg"
-                                alt="Point Crush Place"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                        <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group">
-                            <img
-                                src="../images/스마트스토어1.jpeg"
-                                alt="Point Crush Smart Store 1"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                        <!-- <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group">
-                            <img
-                                src="../images/스마트스토어2.jpeg"
-                                alt="Point Crush Smart Store 2"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div> -->
-                    </div>
-                </div>
+                <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">적립과 집계를 분리해 락 경합 해소</div>
+                <div class="nbt-visual-cmp"><div class="nbt-visual-col before"><span class="nbt-visual-tag">개선 전</span><div class="nbt-visual-step">적립 요청이 동시에 몰림</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">적립과 통계 집계를 한 흐름에서 처리</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">DB 락 경합, 커넥션 고갈</div></div><div class="nbt-visual-col after"><span class="nbt-visual-tag">개선 후</span><div class="nbt-visual-step">적립만 즉시 저장</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">Redis Pub/Sub 큐로 집계 분리</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">100건 단위 Bulk Upsert</div></div></div>
+                <div class="nbt-visual-row two-cols"><div class="nbt-visual-box"><div class="nbt-visual-note">DB CPU 사용률</div><div class="nbt-visual-metric">90% → 30%</div></div><div class="nbt-visual-box"><div class="nbt-visual-note">DB 노드</div><div class="nbt-visual-metric">6대 → 3대</div></div></div>
+              </div>
+            </div>
             </div>
         </section>
 
         <!-- Slide 5: Pokit -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="content-grid-2">
                 <div class="flex flex-col justify-center h-full">
                     <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
@@ -423,7 +832,7 @@
                     </div>
 
                     <h2 class="project-title text-4xl mb-2">Pokit</h2>
-                    <h3 class="project-subtitle text-xl mb-6">자체 채널 확보 및 앱인토스 입점 전략 (진행 중)</h3>
+                    <h3 class="project-subtitle text-xl mb-6">자체 채널 확보 및 앱인토스 입점 전략</h3>
 
                     <div class="project-desc text-sm leading-relaxed mb-6">
                         <p class="mb-3">
@@ -434,7 +843,6 @@
                         <ul class="list-disc list-inside space-y-1 text-gray-600">
                             <li><strong>자체 송출 지면 확보</strong>로 외부 매체 의존도 완화 및 수수료 절감</li>
                             <li><strong>일일 광고 소진율 99%</strong> (감소했던 광고 처리량 회복)</li>
-                            <li>TDS(Toss Design System) 도입 및 <strong>UX 표준화</strong></li>
                         </ul>
                     </div>
 
@@ -456,46 +864,24 @@
                         </div>
                     </div>
 
-                    <div class="mt-auto">
+                    <div>
                         <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
-                        <div class="progress-item">
-                            <span class="progress-label">Backend</span>
-                            <div class="progress-track"><div class="progress-fill" style="width: 40%"></div></div>
-                            <span class="progress-val">40</span>
-                        </div>
+                        <p class="text-sm text-gray-600">Backend 40%</p>
                     </div>
                 </div>
 
-                <div class="h-full flex flex-col gap-4">
-                    <div class="visual-box flex-1 bg-gray-50 flex flex-row gap-2 p-4 w-full h-full items-stretch">
-                        <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group">
-                            <img
-                                src="../images/포킷1.jpeg"
-                                alt="Pokit App Screen 1"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                        <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group">
-                            <img
-                                src="../images/포킷2.jpeg"
-                                alt="Pokit App Screen 2"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                        <!-- <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group">
-                            <img
-                                src="../images/포킷3.jpeg"
-                                alt="Pokit App Screen 3"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div> -->
-                    </div>
-                </div>
+                <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">외부 매체 의존에서 자체 지면으로</div>
+                <div class="nbt-visual-cmp"><div class="nbt-visual-col before"><span class="nbt-visual-tag">개선 전</span><div class="nbt-visual-step">제휴사 계약 종료</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">광고 소진 물량 급감</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">외부 매체 수수료 부담</div></div><div class="nbt-visual-col after"><span class="nbt-visual-tag">개선 후</span><div class="nbt-visual-step">앱인토스 미니앱 입점</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">자체 송출 지면 확보</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">수수료 없이 광고 송출</div></div></div>
+                <div class="nbt-visual-box"><div class="nbt-visual-note">일일 광고 소진율</div><div class="nbt-visual-metric">99%</div></div>
+              </div>
+            </div>
             </div>
         </section>
 
         <!-- Slide 6: Infra & Data -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="content-grid-2">
                 <div class="flex flex-col justify-center h-full">
                     <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
@@ -530,36 +916,25 @@
                         </div>
                     </div>
 
-                    <div class="mt-auto">
+                    <div>
                         <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
-                        <div class="progress-item">
-                            <span class="progress-label">Infra Architecture</span>
-                            <div class="progress-track"><div class="progress-fill" style="width: 70%"></div></div>
-                            <span class="progress-val">70</span>
-                        </div>
+                        <p class="text-sm text-gray-600">Infra Architecture 70%</p>
                     </div>
                 </div>
 
-                <div class="h-full flex flex-col gap-4">
-                    <div
-                        class="visual-box flex-1 bg-gray-50 flex flex-row gap-4 p-8 w-full h-full items-center justify-center"
-                    >
-                        <div
-                            class="flex-1 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center h-full p-8 group"
-                        >
-                            <img
-                                src="../images/tencent_cloud_logo.svg"
-                                alt="Tencent Cloud"
-                                class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                    </div>
-                </div>
+                <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">월 인프라 비용 비교</div>
+                <div class="nbt-visual-note">개선 전 비용을 100으로 둔 상대 비교</div>
+                <div class="nbt-visual-box"><div style="font-weight:700;margin-bottom:8px">전사 인프라 비용</div><div class="nbt-visual-bar"><span>개선 전</span><div class="nbt-visual-track"><div class="nbt-visual-fill" style="width:100%"></div></div></div><div class="nbt-visual-bar" style="margin-top:6px"><span>개선 후</span><div class="nbt-visual-track"><div class="nbt-visual-fill after" style="width:19%"></div></div></div><div class="nbt-visual-note" style="margin-top:6px">과할당 리소스 재조정과 레거시 통합으로 81% 절감</div></div>
+                <div class="nbt-visual-chips"><span class="nbt-visual-chip brand">트래픽 추이에 맞춘 리소스 재조정</span><span class="nbt-visual-chip brand">PHP 레거시를 현행 서버로 통합</span><span class="nbt-visual-chip brand">크롤러를 온프레미스와 클라우드 혼합 구조로</span></div>
+              </div>
+            </div>
             </div>
         </section>
 
         <!-- Slide 7: Kafka & Crawler (New) -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="content-grid-2">
                 <div class="flex flex-col justify-center h-full">
                     <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
@@ -609,45 +984,24 @@
                         </div>
                     </div>
 
-                    <div class="mt-auto">
+                    <div>
                         <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
-                        <div class="progress-item">
-                            <span class="progress-label">Architecture & DevOps</span>
-                            <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
-                            <span class="progress-val">100</span>
-                        </div>
+                        <p class="text-sm text-gray-600">Architecture & DevOps 100%</p>
                     </div>
                 </div>
 
-                <div class="h-full flex flex-col gap-4">
-                    <div
-                        class="visual-box flex-1 bg-gray-50 flex flex-row gap-4 p-8 w-full h-full items-center justify-center"
-                    >
-                        <div
-                            class="flex-1 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center h-full p-8 group"
-                        >
-                            <img
-                                src="../images/kafka_logo.svg"
-                                alt="Apache Kafka"
-                                class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                        <div
-                            class="flex-1 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center h-full p-8 group"
-                        >
-                            <img
-                                src="../images/docker_compose_logo.png"
-                                alt="Docker Compose"
-                                class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                    </div>
-                </div>
+                <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">이중 큐를 Kafka 하나로</div>
+                <div class="nbt-visual-cmp"><div class="nbt-visual-col before"><span class="nbt-visual-tag">개선 전</span><div class="nbt-visual-step">크롤러가 Kafka로 발행</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">컨슈머 안에서 BullMQ로 한 번 더 적재</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">유실 지점, 지연 파악 어려움</div></div><div class="nbt-visual-col after"><span class="nbt-visual-tag">개선 후</span><div class="nbt-visual-step">크롤러가 Kafka로 발행</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">컨슈머가 바로 처리</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">Kafka UI로 Consumer Lag 확인</div></div></div>
+                <div class="nbt-visual-box"><div style="font-weight:700;margin-bottom:8px">크롤러 운영 비용</div><div class="nbt-visual-bar"><span>개선 전</span><div class="nbt-visual-track"><div class="nbt-visual-fill" style="width:100%"></div></div></div><div class="nbt-visual-bar" style="margin-top:6px"><span>개선 후</span><div class="nbt-visual-track"><div class="nbt-visual-fill after" style="width:38%"></div></div></div><div class="nbt-visual-note" style="margin-top:6px">유휴 장비를 활용한 온프레미스 전환으로 62% 절감</div></div>
+              </div>
+            </div>
             </div>
         </section>
 
         <!-- Slide 8: Automation & Analysis -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="content-grid-2">
                 <div class="flex flex-col justify-center h-full">
                     <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
@@ -693,148 +1047,24 @@
                         </div>
                     </div>
 
-                    <div class="mt-auto">
+                    <div>
                         <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
-                        <div class="progress-item">
-                            <span class="progress-label">Backend</span>
-                            <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
-                            <span class="progress-val">100</span>
-                        </div>
+                        <p class="text-sm text-gray-600">Backend 100%</p>
                     </div>
                 </div>
 
-                <div class="h-full flex flex-col gap-4">
-                    <div
-                        class="visual-box flex-1 bg-gray-50 flex flex-col items-center justify-center p-8 w-full h-full"
-                    >
-                        <!-- CSS-based Workflow Diagram -->
-                        <div class="flex flex-col gap-6 items-center w-full max-w-sm">
-                            <!-- Step 1: Input -->
-                            <div class="flex items-center gap-4 w-full">
-                                <div
-                                    class="w-12 h-12 bg-white rounded-lg shadow-sm border border-gray-200 flex items-center justify-center text-xl"
-                                >
-                                    ⏰
-                                </div>
-                                <div class="flex-1">
-                                    <div class="text-xs font-bold text-gray-500 mb-1">CRON / TRIGGER</div>
-                                    <div
-                                        class="bg-white px-3 py-2 rounded border border-gray-200 text-sm font-bold text-gray-700 shadow-sm"
-                                    >
-                                        Github / Google Sheets
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Arrow Down -->
-                            <div class="text-gray-300">
-                                <svg
-                                    class="w-6 h-6 animate-bounce"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M19 14l-7 7m0 0l-7-7m7 7V3"
-                                    ></path>
-                                </svg>
-                            </div>
-
-                            <!-- Step 2: n8n -->
-                            <div class="flex items-center gap-4 w-full">
-                                <div
-                                    class="w-12 h-12 bg-[#FF6D5A] rounded-lg shadow-sm flex items-center justify-center text-white font-bold text-lg"
-                                >
-                                    n8n
-                                </div>
-                                <div class="flex-1">
-                                    <div class="text-xs font-bold text-[#FF6D5A] mb-1">AUTOMATION</div>
-                                    <div
-                                        class="bg-white px-3 py-2 rounded border border-[#FF6D5A] text-sm font-bold text-gray-800 shadow-sm"
-                                    >
-                                        Workflow Processing
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Arrow Down -->
-                            <div class="text-gray-300">
-                                <svg
-                                    class="w-6 h-6 animate-bounce"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M19 14l-7 7m0 0l-7-7m7 7V3"
-                                    ></path>
-                                </svg>
-                            </div>
-
-                            <!-- Step 3: LLM -->
-                            <div class="flex items-center gap-4 w-full">
-                                <div
-                                    class="w-12 h-12 bg-indigo-600 rounded-lg shadow-sm flex items-center justify-center text-white text-2xl"
-                                >
-                                    🤖
-                                </div>
-                                <div class="flex-1">
-                                    <div class="text-xs font-bold text-indigo-600 mb-1">AI ANALYSIS</div>
-                                    <div
-                                        class="bg-white px-3 py-2 rounded border border-indigo-200 text-sm font-bold text-gray-800 shadow-sm"
-                                    >
-                                        Local LLM Summary
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Arrow Down -->
-                            <div class="text-gray-300">
-                                <svg
-                                    class="w-6 h-6 animate-bounce"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M19 14l-7 7m0 0l-7-7m7 7V3"
-                                    ></path>
-                                </svg>
-                            </div>
-
-                            <!-- Step 4: Output -->
-                            <div class="flex items-center gap-4 w-full">
-                                <div
-                                    class="w-12 h-12 bg-[#0F9D58] rounded-lg shadow-sm flex items-center justify-center text-white text-2xl"
-                                >
-                                    📊
-                                </div>
-                                <div class="flex-1">
-                                    <div class="text-xs font-bold text-[#0F9D58] mb-1">REPORT</div>
-                                    <div
-                                        class="bg-white px-3 py-2 rounded border border-[#0F9D58] text-sm font-bold text-gray-800 shadow-sm"
-                                    >
-                                        Google Sheets / Slack
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">주간 보고가 만들어지는 흐름</div>
+                <div class="nbt-visual-box ">매주 정해진 시각에 자동 실행</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">GitHub 커밋과 시트 데이터 수집</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">n8n 워크플로우로 정리</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">LLM이 팀별 내용 요약</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">Slack과 시트로 보고 발송</div>
+                <div class="nbt-visual-box"><div class="nbt-visual-note">주간 업무 보고 수작업</div><div class="nbt-visual-metric">100% 자동화</div></div>
+              </div>
+            </div>
             </div>
         </section>
 
         <!-- Slide 9: Knowledge Sharing -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="content-grid-2">
                 <div class="flex flex-col justify-center h-full">
                     <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
@@ -844,12 +1074,11 @@
                     </div>
 
                     <h2 class="project-title text-3xl mb-2">Knowledge Sharing</h2>
-                    <h3 class="project-subtitle text-xl mb-6">지식의 사일로(Silo) 제거 및 기술 역량 상향 평준화</h3>
+                    <h3 class="project-subtitle text-xl mb-6">담당자가 바뀌어도 이어갈 수 있는 개발 기준 정리</h3>
 
                     <div class="project-desc text-sm leading-relaxed mb-6">
                         <p class="mb-3">
-                            특정 개인에게 의존적인 기술 지식을 팀 전체로 확산시키고,<br />
-                            누가 맡더라도 안정적으로 운영 가능한 환경을 만들기 위해 노력했습니다.
+                            크롤링 시스템의 구성과 개발 기준을 팀에서 공유할 수 있도록 발표 자료와 문서로 정리했습니다.
                         </p>
                         <ul class="list-disc list-inside space-y-3 text-gray-600">
                             <li>
@@ -873,48 +1102,48 @@
                         </ul>
                     </div>
 
-                    <div class="mt-4">
-                        <a
-                            href="https://innovation-97.github.io/study/seminar/apacheKafka/kafka-ppt.html"
-                            target="_blank"
-                            class="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-brand hover:text-white rounded text-sm font-bold text-gray-700 transition-colors"
-                        >
-                            <span>📄 Kafka 세미나 발표자료 보기</span>
-                        </a>
-                    </div>
-
-                    <div class="mt-auto">
+                    <div>
                         <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
-                        <div class="progress-item">
-                            <span class="progress-label">Knowledge Sharing</span>
-                            <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
-                            <span class="progress-val">100</span>
-                        </div>
+                        <p class="text-sm text-gray-600">Knowledge Sharing 100%</p>
                     </div>
                 </div>
 
-                <div class="h-full flex flex-col gap-4">
-                    <div
-                        class="visual-box flex-1 bg-gray-50 flex flex-col items-center justify-center p-8 w-full h-full"
-                    >
-                        <!-- visual for culture: Kafka Logo -->
-                        <div
-                            class="w-48 h-48 bg-white rounded-xl flex items-center justify-center shadow-sm border border-gray-100 group hover:scale-105 transition-transform duration-500 p-8"
-                        >
-                            <img
-                                src="../images/kafka_logo.svg"
-                                alt="Kafka Seminar"
-                                class="w-full h-full object-contain"
-                            />
-                        </div>
+                <div class="visual-box p-8">
+                  <div class="nbt-visual">
+                    <h4 class="nbt-visual-title">팀에 남긴 자료</h4>
+                    <div class="nbt-visual-box p-4">
+                      <p class="nbt-visual-note mb-1">Kafka 기술 세미나</p>
+                      <p class="text-base font-bold mb-3">함께 성장하는 크롤링 인프라</p>
+                      <ol class="list-decimal pl-5 space-y-1 text-gray-700">
+                        <li>크롤링 요청이 밀리는 이유</li>
+                        <li>요청 접수부터 Kafka 작업 처리까지</li>
+                        <li>파티션 분배와 처리 지연 모니터링</li>
+                      </ol>
+                      <a
+                        href="../seminar/apacheKafka/kafka-ppt.html"
+                        target="_blank"
+                        rel="noopener"
+                        class="inline-block mt-4 font-bold text-brand underline underline-offset-4"
+                      >세미나 발표자료 보기 <span aria-hidden="true">↗</span></a>
                     </div>
+                    <div class="nbt-visual-row two-cols">
+                      <div class="nbt-visual-box">
+                        <p class="font-bold">온보딩 위키</p>
+                        <p class="nbt-visual-note">신규 입사자와 새 담당자를 위한 프로젝트 안내</p>
+                      </div>
+                      <div class="nbt-visual-box">
+                        <p class="font-bold">개발 가이드</p>
+                        <p class="nbt-visual-note">팀에서 코드 작성과 리뷰에 적용하는 공통 기준</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
             </div>
         </section>
 
         <!-- Slide 7: Growing Lab Section Cover -->
         <section class="ppt-slide type-section" id="company-growing">
-            <span class="text-sm opacity-70 absolute top-12 left-16 tracking-widest">COMPANY.02</span>
+            <span class="text-sm opacity-70 absolute top-12 left-16 tracking-widest">COMPANY.03</span>
             <div class="text-center z-10">
                 <div class="inline-block border border-white/30 px-4 py-1 rounded-full text-lg mb-6 tracking-wide">
                     2023.04 - 2024.08
@@ -923,7 +1152,7 @@
                 <p class="section-desc">Investing Information Platform 'Butler'</p>
             </div>
             <div class="absolute right-16 top-1/2 -translate-y-1/2 text-[15rem] font-thin opacity-20 select-none">
-                02
+                03
             </div>
             <div class="absolute bottom-12 right-16 text-right opacity-80 text-sm">
                 <div class="flex justify-end gap-4 text-base">
@@ -934,7 +1163,7 @@
         </section>
 
         <!-- Slide 8: Growing Lab - Backend Migration -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="content-grid-2">
                 <div class="flex flex-col justify-center h-full">
                     <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
@@ -975,34 +1204,23 @@
                             >
                         </div>
                     </div>
-                    <div class="mt-auto">
+                    <div>
                         <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
-                        <div class="progress-item">
-                            <span class="progress-label">Architecture Migration</span>
-                            <div class="progress-track"><div class="progress-fill" style="width: 50%"></div></div>
-                            <span class="progress-val">50</span>
-                        </div>
-                        <div class="progress-item">
-                            <span class="progress-label">Perf Tuning</span>
-                            <div class="progress-track"><div class="progress-fill" style="width: 50%"></div></div>
-                            <span class="progress-val">50</span>
-                        </div>
+                        <p class="text-sm text-gray-600">Architecture Migration 50%, Perf Tuning 50%</p>
                     </div>
                 </div>
-                <div class="h-full flex flex-col gap-4">
-                    <div class="visual-box flex-1 bg-gray-50 overflow-hidden border border-gray-100 rounded-lg group">
-                        <img
-                            src="../images/butlerWeb.png"
-                            alt="Butler Web Service"
-                            class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                        />
-                    </div>
-                </div>
+                <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">중단 없이 옮긴 3단계 이관</div>
+                <div class="nbt-visual-box ">1단계: 레거시 유지, 신규 서버 개발</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">2단계: 일부 트래픽만 전환해 검증</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">3단계: 전체 전환, 레거시 종료</div>
+                <div class="nbt-visual-box"><div style="font-weight:700;margin-bottom:8px">대용량 재무 데이터 조회 응답</div><div class="nbt-visual-bar"><span>개선 전</span><div class="nbt-visual-track"><div class="nbt-visual-fill" style="width:100%"></div></div></div><div class="nbt-visual-bar" style="margin-top:6px"><span>개선 후</span><div class="nbt-visual-track"><div class="nbt-visual-fill after" style="width:4%"></div></div></div><div class="nbt-visual-note" style="margin-top:6px">S3 JSON 통째 파싱을 RDB 정규화 조회로 바꿔 96% 단축 (3s → 100ms)</div></div>
+              </div>
+            </div>
             </div>
         </section>
 
         <!-- Slide 9: Growing Lab - Hybrid App Launch -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="content-grid-2">
                 <div class="flex flex-col justify-center h-full">
                     <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
@@ -1054,39 +1272,24 @@
                             >
                         </div>
                     </div>
-                    <div class="mt-auto">
+                    <div>
                         <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
-                        <div class="progress-item">
-                            <span class="progress-label">App Engineering</span>
-                            <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
-                            <span class="progress-val">100</span>
-                        </div>
+                        <p class="text-sm text-gray-600">App Engineering 100%</p>
                     </div>
                 </div>
-                <div class="h-full flex flex-col gap-4">
-                    <div class="visual-box flex-1 bg-gray-50 flex flex-row gap-2 p-4 w-full h-full items-stretch">
-                        <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group">
-                            <img
-                                src="../images/butlerApp1.webp"
-                                alt="Butler App Screen 1"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                        <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group">
-                            <img
-                                src="../images/butlerApp2.webp"
-                                alt="Butler App Screen 2"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                    </div>
-                </div>
+                <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">웹 서비스를 앱으로</div>
+                <div class="nbt-visual-box ">기존 웹 서비스 재사용</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">웹뷰 기반 iOS, Android 앱 출시</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">FCM 푸시와 딥링크로 재방문 채널 확보</div>
+                <div class="nbt-visual-cmp"><div class="nbt-visual-col before"><span class="nbt-visual-tag">수정 배포</span><div class="nbt-visual-step">스토어 심사 대기</div></div><div class="nbt-visual-col after"><span class="nbt-visual-tag">CodePush 도입 후</span><div class="nbt-visual-step">심사 없이 즉시 반영</div></div></div>
+              </div>
+            </div>
             </div>
         </section>
 
         <!-- Slide 10: Concent Title -->
         <section class="ppt-slide type-section" id="company-concent">
-            <span class="text-sm opacity-70 absolute top-12 left-16 tracking-widest">COMPANY.03</span>
+            <span class="text-sm opacity-70 absolute top-12 left-16 tracking-widest">COMPANY.04</span>
             <div class="text-center z-10">
                 <div class="inline-block border border-white/30 px-4 py-1 rounded-full text-lg mb-6 tracking-wide">
                     2022.06 - 2023.04
@@ -1095,7 +1298,7 @@
                 <p class="section-desc">Social Media Platform 'PetMirth'</p>
             </div>
             <div class="absolute right-16 top-1/2 -translate-y-1/2 text-[15rem] font-thin opacity-20 select-none">
-                03
+                04
             </div>
             <div class="absolute bottom-12 right-16 text-right opacity-80 text-sm">
                 <div class="flex justify-end gap-4 text-base">
@@ -1106,7 +1309,7 @@
         </section>
 
         <!-- Slide 11: Concent Content -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="content-grid-2">
                 <div class="flex flex-col justify-center h-full">
                     <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
@@ -1148,41 +1351,24 @@
                             >
                         </div>
                     </div>
-                    <div class="mt-auto">
+                    <div>
                         <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
-                        <div class="progress-item">
-                            <span class="progress-label">Backend & App (Co-work)</span>
-                            <div class="progress-track"><div class="progress-fill" style="width: 50%"></div></div>
-                            <span class="progress-val">50</span>
-                        </div>
+                        <p class="text-sm text-gray-600">Backend & App (Co-work) 50%</p>
                     </div>
                 </div>
-                <div class="h-full flex flex-col gap-4">
-                    <div class="visual-box flex-1 bg-gray-50 flex flex-row gap-2 p-4 w-full h-full items-stretch">
-                        <div
-                            class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group bg-white"
-                        >
-                            <img
-                                src="../images/PetMirthLogo.png"
-                                alt="PetMirth Logo"
-                                class="absolute inset-0 w-full h-full object-contain p-8 transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                        <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group">
-                            <img
-                                src="../images/PetMirthContent.png"
-                                alt="PetMirth Content"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                    </div>
-                </div>
+                <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">영상 처리 경로 바꾸기</div>
+                <div class="nbt-visual-cmp"><div class="nbt-visual-col before"><span class="nbt-visual-tag">개선 전</span><div class="nbt-visual-step">원본 영상 업로드</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">서버에서 트랜스코딩</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">고비용 미디어 서버</div></div><div class="nbt-visual-col after"><span class="nbt-visual-tag">개선 후</span><div class="nbt-visual-step">앱에서 FFmpeg로 인코딩</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">S3에 저장</div><div class="nbt-visual-down">▼</div><div class="nbt-visual-step">CloudFlare CDN으로 HLS 재생</div></div></div>
+                <div class="nbt-visual-box"><div style="font-weight:700;margin-bottom:8px">영상 처리 인프라 비용</div><div class="nbt-visual-bar"><span>개선 전</span><div class="nbt-visual-track"><div class="nbt-visual-fill" style="width:100%"></div></div></div><div class="nbt-visual-bar" style="margin-top:6px"><span>개선 후</span><div class="nbt-visual-track"><div class="nbt-visual-fill after" style="width:24%"></div></div></div><div class="nbt-visual-note" style="margin-top:6px">별도 스트리밍 서버 없이 운영해 76% 절감</div></div>
+              </div>
+            </div>
             </div>
         </section>
 
         <!-- Slide 12: BrickMate Title -->
         <section class="ppt-slide type-section" id="company-brickmate">
-            <span class="text-sm opacity-70 absolute top-12 left-16 tracking-widest">COMPANY.04</span>
+            <span class="text-sm opacity-70 absolute top-12 left-16 tracking-widest">COMPANY.05</span>
             <div class="text-center z-10">
                 <div class="inline-block border border-white/30 px-4 py-1 rounded-full text-lg mb-6 tracking-wide">
                     2022.01 - 2022.06
@@ -1191,7 +1377,7 @@
                 <p class="section-desc">SI & Solution Development</p>
             </div>
             <div class="absolute right-16 top-1/2 -translate-y-1/2 text-[15rem] font-thin opacity-20 select-none">
-                04
+                05
             </div>
             <div class="absolute bottom-12 right-16 text-right opacity-80 text-sm">
                 <div class="flex justify-end gap-4 text-base">
@@ -1202,7 +1388,7 @@
         </section>
 
         <!-- Slide 13: BrickMate - Lotte -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="content-grid-2">
                 <div class="flex flex-col justify-center h-full">
                     <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
@@ -1218,7 +1404,6 @@
                             대응을 진행했습니다.
                         </p>
                         <ul class="list-disc list-inside space-y-1 text-gray-600">
-                            <li>잔여 페이지 <strong>UI 퍼블리싱</strong> (HTML 마크업 작업)</li>
                             <li>기존 라이브커머스 <strong>Wyd의 커머스 관련 주요 API를 iTOO로 이식</strong></li>
                             <li>운영 배포 및 서비스 직후 <strong>긴급 핫픽스</strong> 대응</li>
                         </ul>
@@ -1240,42 +1425,23 @@
                             >
                         </div>
                     </div>
-                    <div class="mt-auto">
+                    <div>
                         <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
-                        <div class="progress-item">
-                            <span class="progress-label">Publishing & API Migration</span>
-                            <div class="progress-track"><div class="progress-fill" style="width: 30%"></div></div>
-                            <span class="progress-val">30</span>
-                        </div>
+                        <p class="text-sm text-gray-600">API Migration 30%</p>
                     </div>
                 </div>
-                <div class="h-full flex flex-col gap-4">
-                    <div class="visual-box flex-1 bg-gray-50 flex flex-col gap-4 p-6 w-full items-stretch">
-                        <div
-                            class="flex-1 relative rounded-xl overflow-hidden shadow-sm border border-gray-100 group w-full bg-white"
-                        >
-                            <img
-                                src="../images/LotteHomeShopping.svg"
-                                alt="Lotte Home Shopping"
-                                class="absolute inset-0 w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                        <div
-                            class="flex-1 relative rounded-xl overflow-hidden shadow-sm border border-gray-100 group w-full bg-white"
-                        >
-                            <img
-                                src="../images/iTOO.jpg"
-                                alt="iTOO Project"
-                                class="absolute inset-0 w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                    </div>
-                </div>
+                <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">기존 커머스 API를 새 플랫폼으로</div>
+                <div class="nbt-visual-box ">라이브커머스 Wyd의 커머스 API</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">레거시 규격 분석과 디버깅</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">iTOO로 API 이식</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">운영 배포와 출시 직후 핫픽스</div>
+                <div class="nbt-visual-chips"><span class="nbt-visual-chip brand">폐쇄망 온사이트 개발</span><span class="nbt-visual-chip brand">엄격한 배포 절차 대응</span></div>
+              </div>
+            </div>
             </div>
         </section>
 
         <!-- Slide 14: BrickMate - Smart RMR -->
-        <section class="ppt-slide type-content">
+        <section class="ppt-slide type-content nbt-slide">
             <div class="content-grid-2">
                 <div class="flex flex-col justify-center h-full">
                     <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
@@ -1287,11 +1453,11 @@
                     <h3 class="project-subtitle text-xl mb-6">터널 안전 관제 솔루션 개발</h3>
                     <div class="project-desc text-sm leading-relaxed mb-6">
                         <p class="mb-3">
-                            터널 현장의 통신 단절 환경을 고려한 관제 솔루션을 1인 풀스택으로 개발했습니다.
+                            터널 현장의 통신 단절 환경을 고려한 관제 솔루션을 단독으로 개발했습니다.
                         </p>
                         <ul class="list-disc list-inside space-y-1 text-gray-600">
                             <li><strong>Offline-First(SQLite)</strong> 동기화 구조로 통신 단절 구간 데이터 처리</li>
-                            <li>Android 네이티브 이미지 압축으로 제한 네트워크에서 전송 성공률 개선</li>
+                            <li>업로드 전 이미지 압축으로 제한된 네트워크에서 전송 성공률 개선</li>
                             <li>현장 리포팅 시간 단축 및 안전 데이터 정합성 확보</li>
                         </ul>
                     </div>
@@ -1312,43 +1478,18 @@
                             >
                         </div>
                     </div>
-                    <div class="mt-auto">
+                    <div>
                         <h4 class="text-xs font-bold text-brand mb-3 uppercase tracking-wider">Contribution</h4>
-                        <div class="progress-item">
-                            <span class="progress-label">Fullstack</span>
-                            <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
-                            <span class="progress-val">100</span>
-                        </div>
+                        <p class="text-sm text-gray-600">Fullstack 100%</p>
                     </div>
                 </div>
-                <div class="h-full flex flex-col gap-4">
-                    <div class="visual-box flex-1 bg-gray-50 flex flex-row gap-2 p-4 w-full h-full items-stretch">
-                        <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group">
-                            <img
-                                src="https://lh3.googleusercontent.com/d/10tzm5-gibLM485-NI2lFROaivYGLlymG"
-                                referrerpolicy="no-referrer"
-                                alt="Smart RMR 1"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                        <!-- <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group">
-                            <img
-                                src="https://lh3.googleusercontent.com/d/11EMayTgi5oTta7D1aVjh3PlcAoV0zGe8"
-                                referrerpolicy="no-referrer"
-                                alt="Smart RMR 2"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div> -->
-                        <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm border border-gray-100 group">
-                            <img
-                                src="https://lh3.googleusercontent.com/d/11Ux4t1k_LNxE7H2Xd2-0-8765_hiHved"
-                                referrerpolicy="no-referrer"
-                                alt="Smart RMR 3"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                    </div>
-                </div>
+                <div class="visual-box p-8">
+              <div class="nbt-visual">
+                <div class="nbt-visual-title">통신이 끊겨도 기록이 남도록</div>
+                <div class="nbt-visual-box ">터널 안: 앱 내장 SQLite에 먼저 저장</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">통신 복구 시 서버 DB와 자동 동기화</div><div class="nbt-visual-down" style="color:var(--color-brand)">▼</div><div class="nbt-visual-box ">관제 서버에서 현장 데이터 확인</div>
+                <div class="nbt-visual-chips"><span class="nbt-visual-chip brand">업로드 전 이미지 리사이징, 압축</span><span class="nbt-visual-chip brand">제한된 네트워크에서 전송 성공률 개선</span></div>
+              </div>
+            </div>
             </div>
         </section>
 
