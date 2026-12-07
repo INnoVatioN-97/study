@@ -68,7 +68,7 @@
                 <div style="width: 100%; display: flex; justify-content: space-between; margin-bottom: 8px">
                   <div>
                     <span class="company-name">NBT (제품길드 G-Party)</span>
-                    <span class="company-role">000</span>
+                    <span class="company-role">리워드 앱 캐시슬라이드 / Backend</span>
                   </div>
                   <span class="company-period"><time datetime="2026-04-08">2026.04</time> ~ 재직 중</span>
                 </div>
@@ -107,7 +107,7 @@
                 <div class="detail-section">
                   <div class="detail-label">성과 및 결과</div>
                   <ul class="solution-list">
-                    <li class="solution-item">매달 반복되던 대상자 추출 요청과 발송 도구 수동 설정을 없애 이벤트 운영을 개발팀 일정에서 분리하고, 자동 발송 성공률은 약 99%로 유지. 월간 수동 운영 시간 000% 절감.</li>
+                    <li class="solution-item">매달 반복되던 대상자 추출 요청과 발송 도구 수동 설정을 없애 이벤트 운영을 개발팀 일정에서 분리하고, 자동 발송 성공률은 약 99%로 유지. 운영팀에 남은 수작업은 회차 설정과 사전예약 광고 등록 2가지로 축소.</li>
                   </ul>
                 </div>
               </div>
@@ -283,15 +283,13 @@
                             <li class="solution-item">
                                 <strong>레거시 인프라의 비효율성</strong>
                                 <div class="solution-desc">
-                                    초기 확장 단계에서 과하게 잡아둔 인프라 리소스가 서비스 안정화 이후에도 유지되어
-                                    불필요한 운영 비용 발생.
+                                    초기 확장기에 넉넉히 잡아둔 인프라 리소스가 서비스 안정화 뒤에도 그대로 남아 불필요한 운영 비용이 발생함.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>서비스 복잡도 증가</strong>
                                 <div class="solution-desc">
-                                    레거시 시스템과 신규 시스템의 혼재로 인한 유지보수 복잡성 증대 및 데이터 파이프라인
-                                    분산.
+                                    레거시 시스템과 신규 시스템이 섞여 유지보수가 복잡해지고 데이터 파이프라인이 여러 곳으로 흩어짐.
                                 </div>
                             </li>
                         </ul>
@@ -304,18 +302,13 @@
                             <li class="solution-item">
                                 <strong>인프라 리소스 재조정 및 최적화</strong>
                                 <div class="solution-desc">
-                                    트래픽 추이(최대 300만 → 안정화)에 맞춰 과하게 잡힌 리소스를 재조정하고, 병목 쿼리
-                                    튜닝 및 인덱스 추가로 DB 부하를 감소시킴.<br />
-                                    또한 크롤러 파이프라인을
-                                    <strong>온프레미스와 클라우드를 함께 쓰는 구조로 전환</strong>해 비용을 줄임.
+                                    최대 300만 수준이던 트래픽이 안정화된 추이에 맞춰 과할당 리소스를 재조정하고, 병목 쿼리 튜닝과 인덱스 추가로 DB 부하를 줄임. 크롤러 파이프라인은 <strong>온프레미스와 클라우드를 함께 쓰는 구조로 전환</strong>해 비용을 낮춤.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>파편화된 레거시 서버 통합</strong>
                                 <div class="solution-desc">
-                                    유지보수가 불가능한 구형 PHP 서버를 셧다운하고,
-                                    <strong>운영 중인 Node.js 레거시 프로젝트로 로직을 이관 및 통합</strong>.<br />
-                                    관리 리소스를 현행 프로젝트로 집중시켜 운영 효율을 확보함.
+                                    유지보수가 불가능한 구형 PHP 서버를 종료하고, <strong>로직을 운영 중인 Node.js 프로젝트로 옮겨 통합</strong>. 관리 대상을 현행 프로젝트 하나로 모아 운영 효율을 높임.
                                 </div>
                             </li>
                         </ul>
@@ -328,14 +321,13 @@
                             <li>
                                 <strong>전사 인프라 비용 81% 절감 (월 4,200만 → 800만)</strong>
                                 <div class="solution-desc">
-                                    트래픽 규모 변화에 맞춰 리소스/비용 구조를 재조정한 결과.
+                                    트래픽 규모 변화에 맞춰 리소스와 비용 구조를 다시 잡은 결과.
                                 </div>
                             </li>
                             <li>
                                 <strong>데이터 파이프라인 가시성 및 운영 점검 기반 확보</strong>
                                 <div class="solution-desc">
-                                    중복 버퍼링 제거 및 모니터링 체계 Kafka UI 구축으로 장애 지점 파악 시간을 단축하고
-                                    운영 점검 기준을 정리.
+                                    중복 버퍼링을 없애고 Kafka UI로 모니터링 체계를 갖춰 장애 지점을 찾는 시간을 줄이고 운영 점검 기준을 정리함.
                                 </div>
                             </li>
                         </ul>
@@ -368,21 +360,19 @@
                             <li class="solution-item">
                                 <strong>이중 버퍼링으로 인한 복잡성 및 데이터 정합성 이슈</strong>
                                 <div class="solution-desc">
-                                    Kafka와 별도로 컨슈머 내부에서 BullMQ를 사용하여 메시지 흐름이 분산됨.<br />장애
-                                    발생 시 원인 파악이 어렵고 데이터 유실 위험이 존재함.
+                                    Kafka와 별개로 컨슈머 내부에서 BullMQ를 한 번 더 써서 메시지 흐름이 두 갈래로 나뉨. 장애가 나면 원인을 찾기 어렵고 데이터 유실 위험이 있었음.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>크롤링 인프라 비용 부담</strong>
                                 <div class="solution-desc">
-                                    고비용 클라우드 인스턴스에 의존하는 구조로, 전체 인프라 비용의 상당 부분(월
-                                    480만원)을 차지함.
+                                    고비용 클라우드 인스턴스에 의존하는 구조라 크롤러가 전체 인프라 비용의 상당 부분(월 480만 원)을 차지함.
                                 </div>
                             </li>
                             <li class="solution-item">
-                                <strong>Tor 프로세스 프리징 및 잦은 차단</strong>
+                                <strong>Tor 프로세스 멈춤과 잦은 차단</strong>
                                 <div class="solution-desc">
-                                    해외IP로 인한 차단과 Tor 프로세스의 잦은 멈춤 현상으로 데이터 수집 안정성 저하.
+                                    해외 IP 차단과 Tor 프로세스의 잦은 멈춤으로 데이터 수집이 불안정함.
                                 </div>
                             </li>
                         </ul>
@@ -395,24 +385,19 @@
                             <li class="solution-item">
                                 <strong>브로커 중심 구조로 재설계</strong>
                                 <div class="solution-desc">
-                                    불필요한 중간 큐 도구 BullMQ를 제거하고 메시지 전달 방식을
-                                    <strong>이벤트 발행 방식에서 메시지 전송 방식으로 전환</strong>.<br />이를 통해
-                                    Consumer Lag 집계가 가능해짐.
+                                    중간 큐인 BullMQ를 걷어내고 메시지 전달을 <strong>이벤트 발행 방식에서 메시지 전송 방식으로 전환</strong>. 이를 통해 Consumer Lag을 집계할 수 있게 됨.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>모니터링 가시성 확보 및 확장 전략 수립</strong>
                                 <div class="solution-desc">
-                                    <strong>Kafka UI 도입</strong>으로 블랙박스였던 Consumer Lag을 시각화.<br />
-                                    'Lag 지속 증가' 시 즉시 서버를 늘리는 정책을 수립해 트래픽 급증에 대응.
+                                    <strong>Kafka UI를 도입</strong>해 보이지 않던 Consumer Lag을 시각화하고, Lag이 계속 늘면 바로 서버를 증설하는 정책을 세워 트래픽 급증에 대비함.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>혼합 프록시 구성 및 사내 유휴 장비 활용</strong>
                                 <div class="solution-desc">
-                                    사내 유휴 Mac 장비를 온프레미스 서버로 활용해 클라우드 비용을 줄임.<br />
-                                    <strong>주거용 및 무료 프록시</strong> 분산 설계로 Tor 프로세스 관련 프리징 빈도
-                                    유의미하게 감소.
+                                    사내 유휴 Mac 장비를 온프레미스 서버로 활용해 클라우드 비용을 줄이고, <strong>주거용 프록시와 무료 프록시를 나눠 쓰는 구성</strong>으로 Tor 프로세스 멈춤 빈도를 크게 낮춤.
                                 </div>
                             </li>
                         </ul>
@@ -425,17 +410,13 @@
                             <li>
                                 <strong>파이프라인 가시성 개선 및 데이터 정합성 점검 기반 마련</strong>
                                 <div class="solution-desc">
-                                    중복 버퍼링 제거로 '처리 중 유실' 가능성을 낮추고, 장애 발생 지점을 추적 가능한
-                                    상태로 변경.<br />
-                                    Tor 프리징 빈도 감소는 운영 로그 기준 관측.
+                                    중복 버퍼링을 없애 처리 중 유실 가능성을 낮추고, 장애 지점을 추적할 수 있는 상태로 바꿈. Tor 멈춤 빈도 감소는 운영 로그로 확인함.
                                 </div>
                             </li>
                             <li>
                                 <strong>크롤러 운영 비용 62% 절감 (월 480만 → 180만)</strong>
                                 <div class="solution-desc">
-                                    인프라 재구성과 수집 로직 정비를 통해 비용과 운영 부담을 함께 완화.<br />
-                                    고비용 크롤러 파이프라인을 <strong>온프레미스+클라우드 혼합 구조로 전환</strong>해
-                                    주요 비용 항목을 축소.
+                                    인프라 재구성과 수집 로직 정비로 비용과 운영 부담을 함께 줄임. 고비용 크롤러 파이프라인을 <strong>온프레미스와 클라우드 혼합 구조로 전환</strong>해 주요 비용 항목을 축소함.
                                 </div>
                             </li>
                         </ul>
@@ -468,23 +449,21 @@
                         <div class="detail-label">상황 및 문제점</div>
                         <ul class="solution-list">
                             <li class="solution-item">
-                                <strong>사내 업무 자동화 도입 및 검증 니즈</strong>
+                                <strong>사내 업무 자동화 도구 검증 필요</strong>
                                 <div class="solution-desc">
-                                    반복되는 사내 업무의 비효율을 해소하고자 하는 논의 과정에서, IT/비IT 직군 모두 활용
-                                    가능한<br />
-                                    <strong>n8n의 실무 적용 가능성</strong>을 선제적으로 검증해야 했음.
+                                    반복 업무의 비효율을 줄이자는 논의 중에, 개발 직군과 비개발 직군 모두 쓸 수 있는 <strong>n8n의 실무 적용 가능성</strong>을 먼저 검증해야 했음.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>주간 보고 비효율</strong>
                                 <div class="solution-desc">
-                                    개발자들이 매주 모든 리포지토리 커밋을 수동 취합/요약하며 행정 리소스 낭비.
+                                    개발자들이 매주 모든 리포지토리의 커밋을 손으로 모아 요약하느라 행정 업무에 시간을 씀.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>경쟁사 데이터 부재</strong>
                                 <div class="solution-desc">
-                                    타사 상품의 노출 로직과 효율을 판단할 정량 지표가 없어 경험에 의존.
+                                    타사 상품의 노출 로직과 효율을 판단할 정량 지표가 없어 경험에 기대어 판단함.
                                 </div>
                             </li>
                         </ul>
@@ -497,17 +476,13 @@
                             <li>
                                 <strong>확장 가능한 자동화 파이프라인 설계 및 구축</strong>
                                 <div class="solution-desc">
-                                    단순 스크립팅보다 <strong>워크플로우 가시성이 높은 n8n</strong>을 채택하여 향후
-                                    서비스 확장성을 고려함.<br />
-                                    동시에 GitHub API와 LLM을 연동해 번거로운 주간 보고 작업을 100% 자동화하는
-                                    파이프라인을 설계.
+                                    단순 스크립트보다 <strong>워크플로우가 한눈에 보이는 n8n</strong>을 택해 이후 확장을 고려하고, GitHub API와 LLM을 연동해 주간 보고 작업을 100% 자동화하는 파이프라인을 설계함.
                                 </div>
                             </li>
                             <li>
                                 <strong>경쟁사 순위 추적 및 키워드 효율 분석</strong>
                                 <div class="solution-desc">
-                                    경쟁사 노출 순위/키워드를 트래킹하고 효율을 역산출하는 시스템 구축.<br />
-                                    데이터 기반 캠페인 전략 논의 자료로 활용.
+                                    경쟁사의 노출 순위와 키워드를 추적해 효율을 역산하는 시스템을 구축하고, 캠페인 전략 논의 자료로 활용함.
                                 </div>
                             </li>
                         </ul>
@@ -520,16 +495,13 @@
                             <li>
                                 <strong>주간 업무 보고 100% 자동화 및 리소스 절감</strong>
                                 <div class="solution-desc">
-                                    개발팀의 반복 행정 작업을 줄여 개발 업무 집중 시간을 확보하고,<br />경쟁사 지표를
-                                    정리해 주간 논의에 활용.
+                                    개발팀의 반복 행정 업무를 줄여 개발에 집중할 시간을 확보하고, 경쟁사 지표를 정리해 주간 논의에 활용함.
                                 </div>
                             </li>
                             <li>
                                 <strong>n8n 실무 검증 완료 및 구축 타당성 확보</strong>
                                 <div class="solution-desc">
-                                    복잡한 워크플로우 처리 능력과 데이터 연동 안정성을 확인하여,<br />
-                                    향후 다양한 <strong>사내 업무 자동화에 즉시 적용 가능한 기술적 토대</strong>를
-                                    마련함.
+                                    복잡한 워크플로우 처리와 데이터 연동 안정성을 확인해, 다른 <strong>사내 업무 자동화에 바로 적용할 수 있는 기반</strong>을 마련함.
                                 </div>
                             </li>
                         </ul>
@@ -563,22 +535,19 @@
                             <li class="solution-item">
                                 <strong>레거시 분석 및 유연한 대응</strong>
                                 <div class="solution-desc">
-                                    문서가 부재한 레거시 코드를 역분석하여 <strong>도메인 지식의 공백</strong>을
-                                    메꾸고,<br />
-                                    빈번한 광고주 요구사항 변경에 맞춰 개발 팀장과 유연한 기술 대안을 수립해야 하는
-                                    과제.
+                                    문서가 없는 레거시 코드를 역분석해 <strong>도메인 지식의 공백</strong>을 메우고, 잦은 광고주 요구사항 변경에 맞춰 개발 팀장과 기술 대안을 세워야 했음.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>강결합으로 인한 Deadlock</strong>
                                 <div class="solution-desc">
-                                    적립 로직 내 통계 집계가 강하게 결합되어 동시 요청 시 DB 락 경합 빈발.
+                                    적립 로직 안에 통계 집계가 강하게 묶여 있어 동시 요청이 몰리면 DB 락 경합이 자주 발생함.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>병렬 개별 Upsert 부하</strong>
                                 <div class="solution-desc">
-                                    수천 건의 데이터를 개별 `Promise.all`로 처리하여 Connection Pool 고갈.
+                                    수천 건의 데이터를 `Promise.all`로 한 건씩 처리해 커넥션 풀이 고갈됨.
                                 </div>
                             </li>
                         </ul>
@@ -590,21 +559,20 @@
                             <li>
                                 <strong>Redis Pub/Sub 기반 자체 큐 구현</strong>
                                 <div class="solution-desc">
-                                    시스템 이관 과도기임을 고려해 외부 라이브러리 BullMQ 대신
-                                    <strong>자체 큐를 직접 구현</strong>.<br />
-                                    오버엔지니어링을 피하고 적립과 집계의 책임을 명확히 분리함.
+                                    시스템 이관 과도기임을 고려해 외부 라이브러리 BullMQ 대신 <strong>Redis Pub/Sub으로 자체 큐를 직접 구현</strong>. 과한 설계를 피하면서 적립과 집계의 책임을 분리함.
                                 </div>
                             </li>
                             <li>
                                 <strong>100건 단위 Bulk Upsert 도입</strong>
                                 <div class="solution-desc">
-                                    개별 요청 방식을 <strong>100건 단위 청크 벌크 처리</strong>로 전환.<br />
-                                    DB 연결 빈도를 최소화하여 대용량 데이터 처리 병목을 완화.
+                                    개별 요청을 <strong>100건 단위 청크 벌크 처리</strong>로 바꿔 DB 연결 횟수를 줄이고 대용량 처리 병목을 완화함.
                                 </div>
                             </li>
                             <li>
                                 <strong>레거시 쿼리 튜닝 및 불필요한 Join 제거</strong>
-                                <div class="solution-desc">성능 저하를 유발하는 불필요한 Join 제거 및 로직 최적화.</div>
+                                <div class="solution-desc">
+                                    성능을 떨어뜨리던 불필요한 Join을 제거하고 로직을 정리함.
+                                </div>
                             </li>
                         </ul>
                     </div>
@@ -622,7 +590,7 @@
                             <li>
                                 <strong>기술 부채 완화 및 유지보수 효율 개선</strong>
                                 <div class="solution-desc">
-                                    책임 분리를 통해 시스템 복잡도를 낮추고 유지보수 용이성 확보.
+                                    책임을 나눠 시스템 복잡도를 낮추고 유지보수를 쉽게 함.
                                 </div>
                             </li>
                         </ul>
@@ -656,15 +624,13 @@
                             <li class="solution-item">
                                 <strong>외부 매체 의존 리스크 및 수익성 저하</strong>
                                 <div class="solution-desc">
-                                    주요 제휴사(Buzzvil 등)와의 계약 종료로 광고 소진 물량(Capacity)이 급감했으며,<br />
-                                    외부 매체의 높은 수수료 구조로 인해 자체 송출 지면 확보가 시급한 상황.
+                                    주요 제휴사(Buzzvil 등)와 계약이 끝나 광고 소진 물량이 급감했고, 외부 매체의 높은 수수료 때문에 자체 송출 지면 확보가 시급했음.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>앱인토스(Apps in Toss) 시장 기회 포착</strong>
                                 <div class="solution-desc">
-                                    토스의 2,000만 MAU를 활용한 미니앱 시장의 성장세를 확인하고,<br />
-                                    이를 통해 대규모 트래픽을 저비용으로 확보할 새로운 기회로 판단.
+                                    토스의 2,000만 MAU를 바탕으로 미니앱 시장이 커지는 것을 보고, 대규모 트래픽을 적은 비용으로 확보할 기회로 판단함.
                                 </div>
                             </li>
                         </ul>
@@ -676,9 +642,7 @@
                             <li>
                                 <strong>앱인토스 정책 동기화 및 심사 프로세스 최적화</strong>
                                 <div class="solution-desc">
-                                    기존 기획을 앱인토스 플랫폼 가이드라인에 맞춰 재설계하여 반려 리스크를
-                                    최소화하고,<br />
-                                    서비스 정책의 싱크(Sync)를 맞춰 입점 안정성을 확보.
+                                    기존 기획을 앱인토스 플랫폼 가이드라인에 맞춰 다시 설계해 심사 반려 위험을 줄이고, 서비스 정책을 플랫폼 기준에 맞춰 입점을 안정적으로 진행함.
                                 </div>
                             </li>
                         </ul>
@@ -690,15 +654,13 @@
                             <li>
                                 <strong>자체 송출 지면 확보 및 수익성 개선</strong>
                                 <div class="solution-desc">
-                                    외부 매체 수수료 없이 운영 가능한 자체 고효율 지면을 확보하여<br />
-                                    건당 수익성을 개선하고 채널 의존도를 획기적으로 낮춤.
+                                    외부 매체 수수료 없이 운영하는 자체 지면을 확보해 건당 수익성을 높이고 외부 채널 의존도를 크게 낮춤.
                                 </div>
                             </li>
                             <li>
-                                <strong>일일 광고 소진율 99% 달성 (Capacity 회복)</strong>
+                                <strong>일일 광고 소진율 99% 달성 (소진 물량 회복)</strong>
                                 <div class="solution-desc">
-                                    런칭 직후 토스 유저 유입으로 미션 재고 소진율이 0%에 수렴할 만큼 급증,<br />
-                                    계약 종료로 인한 물량 감소분을 완벽하게 대체하고 추가 트래픽 여력 확보.
+                                    출시 직후 토스 사용자가 유입되면서 미션 재고가 거의 남지 않을 만큼 소진돼, 계약 종료로 줄어든 물량을 대체하고 추가 트래픽 여력까지 확보함.
                                 </div>
                             </li>
                         </ul>
@@ -745,21 +707,19 @@
                             <li class="solution-item">
                                 <strong>기술 표준 동기화</strong>
                                 <div class="solution-desc">
-                                    테크리더의 아키텍처 설계를 구현하면서 도메인/구조를 빠르게 따라잡아야 하는 과제.
+                                    테크리더의 아키텍처 설계를 구현하면서 도메인과 구조를 빠르게 익혀야 했음.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>파편화된 서버 구조</strong>
                                 <div class="solution-desc">
-                                    3개 서버(Express, Hapi 등)가 서로 다른 스택으로 파편화되어 로직 공유 불가 및
-                                    유지보수 난해.
+                                    Express, Hapi 등 서로 다른 스택의 서버 3개로 나뉘어 로직을 공유할 수 없고 유지보수가 어려움.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>비효율적 데이터 구조</strong>
                                 <div class="solution-desc">
-                                    재무 데이터를 S3 단일 JSON(수 MB 단위)으로 관리해 요청마다 파싱 부담(3초 이상
-                                    지연)이 발생.
+                                    재무 데이터를 S3의 단일 JSON(수 MB)으로 관리해 요청마다 파싱 부담이 생기고 응답이 3초 이상 걸림.
                                 </div>
                             </li>
                         </ul>
@@ -771,24 +731,19 @@
                             <li>
                                 <strong>재무 데이터 정규화 및 API 설계</strong>
                                 <div class="solution-desc">
-                                    S3 JSON 폐기 및 RDBMS 정규화 도입. 필요한 데이터만 조회하는 API 설계로 전송 효율
-                                    최적화.
+                                    S3 JSON을 걷어내고 RDBMS로 정규화. 필요한 데이터만 조회하는 API로 바꿔 전송량을 줄임.
                                 </div>
                             </li>
                             <li>
                                 <strong>NestJS 통합 및 Entity 공통 모듈화</strong>
                                 <div class="solution-desc">
-                                    Express/JS 대비 <strong>엄격한 모듈 구조(의존성 주입)와 타입 안정성</strong>을 위해
-                                    NestJS 도입.<br />
-                                    핵심 엔티티를 GitHub Packages로 분리해 재사용성을 높이고 순환 참조를 방지.
+                                    Express 대비 <strong>엄격한 모듈 구조(의존성 주입)와 타입 안정성</strong>을 위해 NestJS를 도입하고, 핵심 엔티티를 GitHub Packages로 분리해 재사용성을 높이고 순환 참조를 막음.
                                 </div>
                             </li>
                             <li>
                                 <strong>시스템 안정성을 위한 단계적 전환 (3개월)</strong>
                                 <div class="solution-desc">
-                                    일시 교체 위험을 배제한 3단계 이관 전략(3개월):<br />
-                                    1) 레거시 유지 & 신규 개발 → 2) 트래픽 부분 전환(검증) → 3) 전체 전환 및 레거시
-                                    종료.
+                                    한 번에 교체하는 위험을 피하려고 3개월에 걸쳐 3단계로 이관함: 1) 레거시 유지와 신규 개발, 2) 일부 트래픽 전환으로 검증, 3) 전체 전환과 레거시 종료.
                                 </div>
                             </li>
                         </ul>
@@ -800,14 +755,13 @@
                             <li>
                                 <strong>API 응답 속도 개선 (3s → 100ms)</strong>
                                 <div class="solution-desc">
-                                    데이터 정규화 및 응답 데이터 경량화를 통해 <strong>응답 속도를 96% 단축</strong>하고
-                                    사용자 경험 개선.
+                                    데이터 정규화와 응답 경량화로 <strong>응답 속도를 96% 단축</strong>해 사용자 경험을 개선함.
                                 </div>
                             </li>
                             <li>
                                 <strong>운영 효율성 개선 (엔티티 공통 모듈화)</strong>
                                 <div class="solution-desc">
-                                    엔티티 패키지화로 스키마 변경 시 버전 업데이트만으로 대응 가능한 구조 구축.
+                                    엔티티를 패키지로 분리해, 스키마가 바뀌어도 버전 업데이트만으로 대응하는 구조를 만듦.
                                 </div>
                             </li>
                         </ul>
@@ -838,14 +792,13 @@
                             <li class="solution-item">
                                 <strong>리소스 최적화</strong>
                                 <div class="solution-desc">
-                                    앱 개발자 채용이 불가능한 상황에서, 웹 개발자가 한정된 리소스만으로 네이티브 수준의
-                                    앱 경험을 구현해야 하는 제약.
+                                    앱 개발자 채용이 불가능한 상황에서, 웹 개발자가 한정된 리소스만으로 네이티브 수준의 앱 경험을 구현해야 했음.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>모바일 기능 부재</strong>
                                 <div class="solution-desc">
-                                    웹만으로는 푸시 알림과 같은 네이티브 기능 제공 불가하여 리텐션 확보 한계.
+                                    웹만으로는 푸시 알림 같은 네이티브 기능을 제공할 수 없어 리텐션 확보에 한계가 있었음.
                                 </div>
                             </li>
                         </ul>
@@ -857,20 +810,19 @@
                             <li>
                                 <strong>React Native 기반 하이브리드 앱 구축</strong>
                                 <div class="solution-desc">
-                                    웹뷰 래퍼 방식으로 기존 웹 리소스를 활용하고, 네이티브 기능(푸시, 로그인)만 RN으로
-                                    구현하여 공수 최소화.
+                                    웹뷰 래퍼 방식으로 기존 웹 리소스를 활용하고, 네이티브 기능(푸시, 로그인)만 RN으로 구현해 공수를 최소화함.
                                 </div>
                             </li>
                             <li>
                                 <strong>FCM을 통한 푸시 알림 도입</strong>
                                 <div class="solution-desc">
-                                    FCM 연동으로 마케팅 및 알림 채널 확보 (리텐션 마케팅 기반 마련).
+                                    FCM을 연동해 마케팅과 알림 채널을 확보하고 리텐션 마케팅 기반을 마련함.
                                 </div>
                             </li>
                             <li>
                                 <strong>CodePush를 통한 배포 절차 단축</strong>
                                 <div class="solution-desc">
-                                    스토어 심사 없는 즉시 배포로 긴급 수정 및 업데이트 속도 개선.
+                                    스토어 심사 없이 즉시 배포할 수 있게 해 긴급 수정과 업데이트 속도를 높임.
                                 </div>
                             </li>
                         </ul>
@@ -882,8 +834,7 @@
                             <li>
                                 <strong>모바일 앱 런칭</strong>
                                 <div class="solution-desc">
-                                    양대 마켓(iOS, Android) 출시로 사용자 접점을 확대하고, 푸시 채널 기반 리텐션 개선
-                                    실험 환경을 마련.
+                                    iOS와 Android 양대 마켓에 출시해 사용자 접점을 넓히고, 푸시 채널로 리텐션 개선을 실험할 환경을 마련함.
                                 </div>
                             </li>
                         </ul>
@@ -926,16 +877,15 @@
                         <div class="detail-label">상황 및 문제점</div>
                         <ul class="solution-list">
                             <li class="solution-item">
-                                <strong>기민한 환경</strong>
+                                <strong>잦은 방향 전환</strong>
                                 <div class="solution-desc">
-                                    비즈니스 방향이 수시로 바뀌는 초기 스타트업 환경에서, 기반 인프라 없이 빠르게 영상
-                                    처리 로직을 구현해야 하는 부담.
+                                    비즈니스 방향이 자주 바뀌는 초기 스타트업 환경에서, 기반 인프라 없이 영상 처리 로직을 빠르게 구현해야 했음.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>비용 이슈</strong>
                                 <div class="solution-desc">
-                                    입양 플랫폼으로 피벗 중, 과도한 서버 트랜스코딩 비용 발생. 효율적 아키텍처 필요.
+                                    입양 플랫폼으로 방향을 바꾸는 중에 서버 트랜스코딩 비용이 과도하게 발생해, 비용 효율적인 구조가 필요했음.
                                 </div>
                             </li>
                         </ul>
@@ -947,14 +897,13 @@
                             <li>
                                 <strong>앱 내부 인코딩 및 CloudFlare CDN 활용</strong>
                                 <div class="solution-desc">
-                                    고비용 미디어 서버 대신
-                                    <strong>모바일(FFmpeg) 압축 & CloudFlare CDN</strong> 활용으로 비용 최소화.
+                                    고비용 미디어 서버 대신 <strong>모바일 FFmpeg 압축과 CloudFlare CDN</strong>을 활용해 비용을 최소화함.
                                 </div>
                             </li>
                             <li>
                                 <strong>React Query 기반의 무한 스크롤 및 프리패칭</strong>
                                 <div class="solution-desc">
-                                    다음 영상 Prefetching 및 썸네일 우선 노출로 끊김 없는 시청 경험 제공.
+                                    다음 영상 미리 불러오기(Prefetching)와 썸네일 우선 노출로 끊김 없는 시청 경험을 제공함.
                                 </div>
                             </li>
                         </ul>
@@ -966,7 +915,7 @@
                             <li>
                                 <strong>운영 비용 최적화 및 스트리밍 환경 구현</strong>
                                 <div class="solution-desc">
-                                    별도 스트리밍 서버 없이 S3 비용만으로 HLS 환경 구축. 비용 76% 절감 (60→14만원).
+                                    별도 스트리밍 서버 없이 S3 비용만으로 HLS 환경을 구축해 비용 76% 절감 (60만 원 → 14만 원).
                                 </div>
                             </li>
                         </ul>
@@ -1010,13 +959,14 @@
                             <li class="solution-item">
                                 <strong>1인 개발</strong>
                                 <div class="solution-desc">
-                                    PM/디자이너와 확정된 명세 기준으로 구현. 현장 특수성(통신 단절)을 고려한 기술 솔루션
-                                    제안.
+                                    PM, 디자이너와 확정한 명세를 기준으로 구현하고, 통신이 끊기는 현장 특성을 고려한 기술 방안을 제안함.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>터널 내 통신 단절</strong>
-                                <div class="solution-desc">LTE/WiFi 불가 지역 작업으로 실시간 데이터 전송 불가.</div>
+                                <div class="solution-desc">
+                                    LTE와 Wi-Fi가 닿지 않는 구간에서 작업해 실시간 데이터 전송이 불가능함.
+                                </div>
                             </li>
                         </ul>
                     </div>
@@ -1027,14 +977,13 @@
                             <li>
                                 <strong>오프라인 우선 동기화 구조 (SQLite)</strong>
                                 <div class="solution-desc">
-                                    <strong>SQLite</strong> 내장DB 기반으로 동작하는 앱과 클라우드 DB간 동기화 로직
-                                    구현으로 데이터 정합성 확보.
+                                    앱의 <strong>SQLite</strong> 내장 DB에 먼저 저장하고 클라우드 DB와 동기화하는 로직을 구현해 데이터 정합성을 확보함.
                                 </div>
                             </li>
                             <li>
                                 <strong>전송 전 이미지 압축 처리</strong>
                                 <div class="solution-desc">
-                                    업로드 전 이미지 리사이징, 압축으로 제한된 네트워크에서의 전송 성공률 제고.
+                                    업로드 전 이미지 리사이징과 압축으로 제한된 네트워크에서 전송 성공률을 높임.
                                 </div>
                             </li>
                         </ul>
@@ -1046,7 +995,7 @@
                             <li>
                                 <strong>현장 맞춤형 솔루션 구축</strong>
                                 <div class="solution-desc">
-                                    네트워크 제약을 극복하고 현장 리포팅 시간 단축 및 안전 데이터 정합성 확보.
+                                    네트워크 제약을 넘어 현장 리포팅 시간을 줄이고 안전 데이터의 정합성을 확보함.
                                 </div>
                             </li>
                         </ul>
@@ -1067,12 +1016,14 @@
                             <li class="solution-item">
                                 <strong>레거시 환경</strong>
                                 <div class="solution-desc">
-                                    엄격한 배포 프로세스(망분리) 적응 및 난해한 레거시 API 규격 디버깅/연동.
+                                    망분리 환경의 엄격한 배포 절차에 적응하며 난해한 레거시 API 규격을 디버깅하고 연동함.
                                 </div>
                             </li>
                             <li class="solution-item">
                                 <strong>온사이트 개발</strong>
-                                <div class="solution-desc">폐쇄망 특성상 외부 접속 불가로 긴급 파견 투입.</div>
+                                <div class="solution-desc">
+                                    폐쇄망이라 외부 접속이 불가능해 현장에 긴급 파견됨.
+                                </div>
                             </li>
                         </ul>
                     </div>
@@ -1083,9 +1034,7 @@
                             <li>
                                 <strong>Wyd API 이식</strong>
                                 <div class="solution-desc">
-                                    기존 라이브커머스 Wyd의 커머스 관련 주요 API를
-                                    iTOO로 이식.<br />
-                                    운영 배포 및 서비스 직후 긴급 핫픽스 대응. 대기업의 협업 프로세스 경험.
+                                    기존 라이브커머스 Wyd의 커머스 핵심 API를 iTOO로 이식하고, 운영 배포와 출시 직후 긴급 핫픽스를 대응함. 대기업 협업 프로세스를 경험함.
                                 </div>
                             </li>
                         </ul>
@@ -1097,8 +1046,7 @@
                             <li>
                                 <strong>담당 범위 일정 대응 기여</strong>
                                 <div class="solution-desc">
-                                    급박한 일정 내 API 이식 및 운영 핫픽스 대응으로 담당 범위 릴리스 일정
-                                    준수에 기여.
+                                    촉박한 일정 안에 API 이식과 운영 핫픽스를 처리해 담당 범위의 릴리스 일정을 지킴.
                                 </div>
                             </li>
                         </ul>
