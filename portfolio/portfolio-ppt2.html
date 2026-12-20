@@ -93,22 +93,25 @@
       <li class="impact-card">
         <a href="#project-smb">
           <span class="impact-company">NBT</span>
+          <span class="impact-business">광고 매출을 뒷받침한 운영 규모</span>
           <strong>90만~100만 <small>건</small></strong>
-          <span>플레이스 리워드 광고 일평균 미션 완료 건수</span>
+          <span>리워드 광고 일평균 미션 완료</span>
+        </a>
+      </li>
+      <li class="impact-card">
+        <a href="#project-lotto">
+          <span class="impact-company">NBT</span>
+          <span class="impact-business">재방문·수익 기회 확대</span>
+          <strong>3 <small>곳 연동</small></strong>
+          <span>기존 리워드 콘텐츠를 자사 서비스에 재사용</span>
         </a>
       </li>
       <li class="impact-card">
         <a href="#project-infra">
           <span class="impact-company">Pocask E&amp;M</span>
+          <span class="impact-business">운영비 절감으로 수익성 개선</span>
           <strong>81% <small>절감</small></strong>
-          <span>전사 인프라 운영 비용</span>
-        </a>
-      </li>
-      <li class="impact-card">
-        <a href="#project-kafka">
-          <span class="impact-company">Pocask E&amp;M</span>
-          <strong>62% <small>절감</small></strong>
-          <span>데이터 수집 인프라 운영 비용</span>
+          <span>월 인프라 비용 4,200만 원 → 800만 원</span>
         </a>
       </li>
     </ul>
@@ -341,8 +344,43 @@
       <p class="section-desc">잠금화면 리워드 앱 백엔드 개발</p>
       <p class="product-period"><time datetime="2026-04-08">2026.04</time> ~ 재직 중</p>
       <p class="product-scope">리워드 광고 · 자사 앱 콘텐츠 확장 · 광고 운영 자동화</p>
-      <a class="product-feature-link" href="#project-smb">대표 프로젝트 · 네이버 플레이스 리워드 광고 <span aria-hidden="true">↓</span></a>
+      <a class="product-feature-link" href="#cashslide-responsibilities">담당 범위 보기 <span aria-hidden="true">↓</span></a>
     </div>
+  </section>
+
+  <section class="ppt-slide type-content responsibility-slide" id="cashslide-responsibilities" aria-labelledby="cashslide-responsibilities-title">
+    <div class="flex items-center gap-2 mb-4 text-sm text-gray-500 font-medium">
+      <span class="text-brand">NBT</span>
+      <span aria-hidden="true">/</span>
+      <span>캐시슬라이드</span>
+    </div>
+    <h2 class="project-title" id="cashslide-responsibilities-title">캐시슬라이드 백엔드 담당 범위</h2>
+    <dl class="responsibility-list">
+      <div>
+        <dt>리워드 광고</dt>
+        <dd>
+          <p><strong>기존 흐름</strong> 공급사 광고를 노출하고, 이용자가 매장 미션을 완료하면 포인트를 지급</p>
+          <p><strong>담당한 변경</strong> 신규 공급사를 연동하고 반복 실패한 공급사 호출을 격리. 광고주 실적 집계 기준과 추천 노출을 개선</p>
+          <a href="#project-smb">플레이스 광고</a> · <a href="#project-ad-monitoring">노출 자동화</a>
+        </dd>
+      </div>
+      <div>
+        <dt>상품 정보 수집</dt>
+        <dd>
+          <p><strong>기존 흐름</strong> 쇼핑 검색 API로 광고 노출에 필요한 상품 정보를 확보</p>
+          <p><strong>담당한 변경</strong> 이용자 미션으로 수집 경로를 전환하고, 데이터 검증·저장과 광고 노출 조건을 구현</p>
+          <a href="#project-product-collection">참여형 상품 정보 수집</a>
+        </dd>
+      </div>
+      <div>
+        <dt>자사 서비스 연동</dt>
+        <dd>
+          <p><strong>기존 흐름</strong> 캐시슬라이드에 매일로또 추첨과 오늘의 퀴즈를 운영</p>
+          <p><strong>담당한 변경</strong> 자사 서비스 3곳에 기존 콘텐츠를 연결하고, 보상과 알림은 각 서비스에 맞게 분리</p>
+          <a href="#project-lotto">통합 매일로또</a> · <a href="#project-quiz">통합 오늘의 퀴즈</a>
+        </dd>
+      </div>
+    </dl>
   </section>
 
   <section class="ppt-slide type-content nbt-slide" id="project-smb" aria-labelledby="smb-title">
@@ -377,7 +415,7 @@
             <li><strong>보상 지급</strong><span>미션 완료를 확인한 뒤 포인트 적립</span></li>
           </ol>
           <div class="nbt-visual-box ok">
-            공급사 호출이 반복해서 실패하면 해당 공급사만 일시 차단
+            실패가 반복된 공급사만 일시 차단해 정상 공급사의 광고는 조회할 수 있게 함
           </div>
           <div class="nbt-visual-box">
             <p class="nbt-visual-note">운영 규모 · 일평균 미션 완료</p>
@@ -506,7 +544,7 @@
                 <ul class="list-disc list-outside pl-4 space-y-1 text-gray-600">
                   <li>미션 참여 과정에서 확보한 상품 정보를 검증해 저장</li>
                   <li>유효한 최신 상품 정보가 확보된 광고만 노출해 기존 광고 운영을 이어감</li>
-                  <li>별도 크롤러 서버와 프록시가 필요한 수집 방식에 대한 의존을 줄이고 미션에 참여한 이용자에게 포인트 지급</li>
+                  <li>별도 수집 서버와 프록시 운영 부담을 줄이기 위해 기존 리워드 미션을 활용하고, 참여자에게 포인트를 지급</li>
                 </ul>
               </div>
               <div class="mb-6">
@@ -609,7 +647,7 @@
                     </div>
 
                     <h2 class="project-title text-4xl mb-2">Point Crush</h2>
-                    <h3 class="project-subtitle text-xl mb-6">적립 트랜잭션 분리와 통계 집계 부하 제어</h3>
+                    <h3 class="project-subtitle text-xl mb-6">포인트는 즉시 적립하고 통계는 비동기로 집계</h3>
 
                     <div class="project-desc text-sm leading-relaxed mb-6">
                         <p class="mb-3">

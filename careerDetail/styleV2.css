@@ -147,7 +147,8 @@ a:focus-visible {
 
 .career-highlights dt {
   color: var(--text);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 750;
 }
 
 .career-highlights dd {
@@ -155,6 +156,14 @@ a:focus-visible {
   color: var(--accent);
   font-size: 20px;
   font-weight: 800;
+}
+
+.career-highlights small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
 }
 
 .skills-block > div {
@@ -192,12 +201,6 @@ a:focus-visible {
   background: var(--surface);
 }
 
-.company-name {
-  color: var(--ink);
-  font-size: 16px;
-  font-weight: 800;
-}
-
 .company-period {
   color: var(--muted);
   font-size: 12px;
@@ -212,13 +215,25 @@ a:focus-visible {
   font-size: 11px;
 }
 
-.tech-tag:not(:last-child)::after {
-  content: ',';
+.career-lead {
+  margin-bottom: 28px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.career-company {
+  margin-bottom: 26px;
+  scroll-margin-top: 16px;
+}
+
+.career-company:last-child {
+  margin-bottom: 0;
 }
 
 .project-item {
-  padding: 12px 0 2px;
+  padding: 15px 0;
   border-bottom: 1px solid var(--line);
+  scroll-margin-top: 16px;
 }
 
 .project-item:last-child {
@@ -226,7 +241,7 @@ a:focus-visible {
 }
 
 .project-title {
-  margin-bottom: 2px;
+  margin-bottom: 5px;
   font-size: 16px;
   font-weight: 800;
   line-height: 1.35;
@@ -239,21 +254,10 @@ a:focus-visible {
   font-size: 12px;
 }
 
-.detail-section {
-  margin-bottom: 9px;
-}
-
-.detail-label {
-  margin-bottom: 3px;
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 800;
-}
-
 .solution-list {
   padding-left: 1em;
   color: var(--text);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .solution-list li + li {
@@ -266,11 +270,6 @@ a:focus-visible {
 
 .solution-list strong {
   color: var(--ink);
-}
-
-.solution-desc {
-  margin-top: 2px;
-  color: var(--muted);
 }
 
 @media screen and (max-width: 48rem) {
@@ -301,17 +300,6 @@ a:focus-visible {
 
   .career-highlights {
     grid-template-columns: 1fr;
-  }
-
-  .career-highlights > div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .career-highlights dd {
-    margin: 0;
   }
 
   .skills-block > div {
@@ -346,19 +334,8 @@ a:focus-visible {
     break-after: auto;
   }
 
-  .nbt-page .project-item {
-    padding-top: 8px;
-  }
-
-  .nbt-page .detail-section {
-    margin-bottom: 5px;
-  }
-
-  .nbt-page .solution-list {
-    line-height: 1.4;
-  }
-
-  .detail-section,
+  .project-item,
+  .career-company,
   .career-table tr {
     break-inside: avoid;
   }

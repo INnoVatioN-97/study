@@ -356,6 +356,61 @@ body {
   justify-content: center;
 }
 
+.responsibility-slide {
+  justify-content: center;
+}
+
+.responsibility-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.responsibility-list > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) 4fr;
+  gap: 0.7rem 1.25rem;
+  align-items: start;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg-sub);
+}
+
+.responsibility-list dt {
+  color: var(--color-brand-dark);
+  font-weight: 800;
+}
+
+.responsibility-list dd {
+  font-size: 0.9375rem;
+}
+
+.responsibility-list p + p {
+  margin-block: 0.3rem;
+}
+
+.responsibility-list p strong {
+  margin-inline-end: 0.35rem;
+}
+
+.responsibility-list a {
+  color: var(--color-brand-dark);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media screen and (max-width: 42rem) {
+  .responsibility-slide .project-title {
+    font-size: clamp(1.85rem, 7vw, 2.5rem);
+  }
+
+  .responsibility-list > div {
+    grid-template-columns: 1fr;
+  }
+}
+
 .impact-slide .project-title {
   color: var(--color-text-title);
 }
@@ -405,6 +460,10 @@ body {
   font-size: 0.8rem;
   font-weight: 750;
   color: #4e5968;
+}
+
+.impact-business {
+  font-weight: 750;
 }
 
 .impact-card strong {
