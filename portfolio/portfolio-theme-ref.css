@@ -362,7 +362,7 @@ body {
 
 .impact-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.875rem;
   margin-top: 1.5rem;
 }
@@ -384,11 +384,6 @@ body {
 .impact-card:nth-child(3) {
   --metric-color: #067657;
   --metric-bg: #effaf5;
-}
-
-.impact-card:nth-child(4) {
-  --metric-color: #965211;
-  --metric-bg: #fff8ef;
 }
 
 .impact-card a {
@@ -497,6 +492,21 @@ body {
   color: var(--color-brand-dark);
 }
 
+.reward-flow {
+  gap: 22px;
+}
+
+.reward-flow li {
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid #bbd1ef;
+  background: #fff;
+}
+
+.reward-flow li strong {
+  color: var(--color-brand-dark);
+}
+
 .pipeline-steps li + li::before {
   content: "";
   position: absolute;
@@ -507,6 +517,11 @@ body {
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
+}
+
+.reward-flow li + li::before {
+  top: -17px;
+  color: var(--color-brand);
 }
 
 .pipeline-result {

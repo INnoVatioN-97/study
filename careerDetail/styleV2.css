@@ -192,21 +192,10 @@ a:focus-visible {
   background: var(--surface);
 }
 
-.company-header > div:first-child {
-  flex-wrap: wrap;
-  gap: 4px 12px;
-}
-
 .company-name {
   color: var(--ink);
   font-size: 16px;
   font-weight: 800;
-}
-
-.company-role {
-  margin-left: 6px;
-  color: var(--muted);
-  font-size: 13px;
 }
 
 .company-period {
@@ -379,13 +368,18 @@ a:focus-visible {
   }
 }
 
+.career-product-card {
+  display: block;
+  margin-bottom: 8px;
+}
+
 .career-product-header {
   display: flex;
-  flex: 1 0 100%;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 4px 12px;
-  margin-bottom: 3px;
+  margin-bottom: 11px;
 }
 
 .career-product-team {
